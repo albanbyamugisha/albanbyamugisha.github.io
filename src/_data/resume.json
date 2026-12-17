@@ -1,4 +1,29 @@
 {
+  "seo": {
+    "title": "Resume | Alban Byamugisha",
+    "description": "Education, experience and skills of Alban Byamugisha, software engineering student.",
+    "share_image": ""
+  },
+  "heading": "Resume",
+  "buttons": [
+    {
+      "label": "Download CV",
+      "url": "/documents/byamugisha-alban-cv.pdf",
+      "icon": "download-outline",
+      "style": "solid",
+      "show": true
+    },
+    {
+      "label": "Print or save as PDF",
+      "url": "",
+      "icon": "print-outline",
+      "style": "print",
+      "show": true
+    }
+  ],
+  "education_heading": "Education",
+  "education_icon": "school-outline",
+  "show_education": true,
   "education": [
     {
       "school": "Mbarara University of Science and Technology",
@@ -19,6 +44,9 @@
       "detail": "Uganda Certificate of Education."
     }
   ],
+  "experience_heading": "Experience and leadership",
+  "experience_icon": "briefcase-outline",
+  "show_experience": true,
   "experience": [
     {
       "role": "ICSC Ambassador",
@@ -27,6 +55,9 @@
       "detail": "Encourages students to enter the International Computer Science Competition and supports computer science outreach."
     }
   ],
+  "skills_heading": "Skills",
+  "skills_icon": "construct-outline",
+  "show_skills": true,
   "skills": [
     {
       "group": "Programming",
@@ -66,6 +97,9 @@
       ]
     }
   ],
+  "competitions_heading": "Competitions",
+  "competitions_icon": "trophy-outline",
+  "show_competitions": true,
   "competitions": [
     {
       "name": "International Computer Science Competition",
@@ -78,6 +112,9 @@
       "detail": "Took part."
     }
   ],
+  "languages_heading": "Languages",
+  "languages_icon": "chatbubbles-outline",
+  "show_languages": true,
   "languages": [
     {
       "name": "English",

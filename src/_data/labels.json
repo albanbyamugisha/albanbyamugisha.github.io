@@ -1,39 +1,116 @@
 {
-  "projects": {
-    "desktop": {
-      "filter": "Desktop apps",
-      "tag": "Desktop app",
-      "icon": "desktop-outline"
-    },
-    "fullstack": {
-      "filter": "Full-stack web apps",
-      "tag": "Full-stack web",
-      "icon": "server-outline"
-    },
-    "frontend": {
-      "filter": "Front-end web",
-      "tag": "Front-end web",
-      "icon": "code-slash-outline"
-    }
+  "title_separator": " | ",
+  "all": "All",
+  "sort": {
+    "label": "Sort",
+    "newest": "Newest first",
+    "oldest": "Oldest first",
+    "az": "A to Z"
   },
-  "posts": {
-    "education": "AI in education",
-    "engineering": "Software engineering",
-    "security": "Security",
-    "everyday": "Everyday tech"
+  "sidebar": {
+    "show_contacts": "Show contacts",
+    "theme_toggle": "Switch between light and dark"
   },
-  "certificates": {
-    "courses": {
-      "filter": "Courses",
-      "type": "Course"
+  "lightbox": {
+    "label": "Enlarged image",
+    "close": "Close",
+    "enlarge": "Enlarge image"
+  },
+  "projects_page": {
+    "seo": {
+      "title": "Projects | Alban Byamugisha",
+      "description": "Desktop, full-stack and front-end projects by Alban Byamugisha.",
+      "share_image": ""
     },
-    "competitions": {
-      "filter": "Competitions",
-      "type": "Competition"
+    "heading": "Projects",
+    "count_one": "project",
+    "count_many": "projects",
+    "tech_filter": "Technology"
+  },
+  "certificates_page": {
+    "seo": {
+      "title": "Certificates | Alban Byamugisha",
+      "description": "Certificates earned by Alban Byamugisha, with links to check them.",
+      "share_image": ""
     },
-    "recognition": {
-      "filter": "Recognition",
-      "type": "Recognition"
-    }
+    "heading": "Certificates",
+    "count_one": "certificate",
+    "count_many": "certificates",
+    "issuer_filter": "Issuer",
+    "verify": "Verify",
+    "view": "View certificate"
+  },
+  "blog_page": {
+    "seo": {
+      "title": "Blog | Alban Byamugisha",
+      "description": "Articles by Alban Byamugisha on software engineering and education.",
+      "share_image": ""
+    },
+    "heading": "Blog",
+    "count_one": "post",
+    "count_many": "posts"
+  },
+  "project_page": {
+    "back": "All projects",
+    "list_link": "All projects",
+    "previous": "Previous",
+    "next": "Next",
+    "pager_label": "More projects",
+    "glance_role": "Role",
+    "glance_team": "Team",
+    "glance_when": "When",
+    "glance_course": "Course",
+    "problem": "The problem",
+    "solution": "Proposed solution",
+    "approach": "Approach",
+    "design_choices": "Design choices",
+    "col_problem": "Problem",
+    "col_choice": "Choice",
+    "col_where": "Where in the code",
+    "outcome": "Outcome",
+    "limitations": "Limitations",
+    "next_steps": "Next steps",
+    "roles_default": "Roles and team",
+    "problem_icon": "help-circle-outline",
+    "solution_icon": "bulb-outline",
+    "approach_icon": "construct-outline",
+    "outcome_icon": "checkmark-done-outline",
+    "limitations_icon": "alert-circle-outline",
+    "next_steps_icon": "flag-outline",
+    "roles_icon": "people-outline",
+    "roles_icon_solo": "person-outline",
+    "back_icon": "arrow-back-outline",
+    "enlarge_icon": "expand-outline"
+  },
+  "certificate_page": {
+    "back": "All certificates",
+    "previous": "Previous",
+    "next": "Next",
+    "pager_label": "More certificates",
+    "issued_by": "Issued by",
+    "date": "Date",
+    "type": "Type",
+    "verify": "Verify with issuer",
+    "download": "Download",
+    "copy_link": "Copy link",
+    "link_copied": "Link copied",
+    "copy_failed": "Copy the link from the address bar",
+    "image_alt": "Certificate: {title}, awarded to {name}"
+  },
+  "post_page": {
+    "back": "All posts",
+    "linkedin": "Read on LinkedIn",
+    "cover_alt_default": "Article cover"
+  },
+  "not_found": {
+    "title": "Page not found",
+    "heading": "Page not found",
+    "text": "The page may have moved.",
+    "link_label": "Go to the home page"
+  },
+  "redirect": {
+    "title": "Page moved",
+    "text": "This page has moved to",
+    "link_label": "its new address"
   }
 }

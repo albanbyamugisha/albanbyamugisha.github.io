@@ -1,8 +1,8 @@
 {% macro logo(id, label) -%}
-<span class="logo" style="--l:url(../logos/{{ id }}.svg);--brand:{{ techs[id].brand }}" role="img" aria-label="{{ label }}" title="{{ label }}"></span>
+<span class="logo" style="--l:url({{ techs[id].logo or ('../logos/' + id + '.svg') }});--brand:{{ techs[id].brand }}" role="img" aria-label="{{ label }}" title="{{ label }}"></span>
 {%- endmacro %}
 {% macro chip(id, label) -%}
-<span class="chip tech"><span class="logo" style="--l:url(../logos/{{ id }}.svg);--brand:{{ techs[id].brand }}" aria-hidden="true"></span>{{ label }}</span>
+<span class="chip tech"><span class="logo" style="--l:url({{ techs[id].logo or ('../logos/' + id + '.svg') }});--brand:{{ techs[id].brand }}" aria-hidden="true"></span>{{ label }}</span>
 {%- endmacro %}
 {% macro icon(name) -%}
 {% ionicon name %}

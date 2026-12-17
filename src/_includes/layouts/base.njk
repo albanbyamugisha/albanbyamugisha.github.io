@@ -1,4 +1,4 @@
 <!DOCTYPE html><html lang="en">{% include "partials/head.njk" %}<body><main>
 {% include "partials/sidebar.njk" %}
 <div class="main-content">{% include "partials/navbar.njk" %}
-{{ content | safe }}</div></main>{% if zoom %}<dialog aria-label="Enlarged image"><form method="dialog"><button aria-label="Close">{% ionicon "close-outline" %}</button></form><img src="{{ zoom }}" alt=""></dialog>{% endif %}<script src="/js/base.js"></script>{% if list_script %}<script src="/js/list.js"></script>{% endif %}{% if copy_script %}<script src="/js/copy.js"></script>{% endif %}</body></html>
+{{ content | safe }}</div></main>{% if zoom %}<dialog aria-label="{{ labels.lightbox.label }}"><form method="dialog"><button aria-label="{{ labels.lightbox.close }}">{% ionicon "close-outline" %}</button></form><img src="{{ zoom }}" alt=""></dialog>{% endif %}<script src="/js/base.js"></script>{% if list_script %}<script src="/js/list.js"></script>{% endif %}{% if copy_script %}<script src="/js/copy.js"></script>{% endif %}</body></html>

@@ -1,0 +1,153 @@
+{
+  "name": "Alban Byamugisha",
+  "title": "Software Engineering Student",
+  "site_url": "https://albanbyamugisha.github.io",
+  "share_image": "/img/og-alban.jpg",
+  "favicon": "/images/favicon-round.png",
+  "apple_touch_icon": "/images/apple-touch-icon.png",
+  "avatar": "/img/alban.webp",
+  "avatar_alt": "Alban Byamugisha",
+  "contacts": [
+    {
+      "label": "Email",
+      "icon": "mail-outline",
+      "value": "albanbyamugisha@gmail.com",
+      "link": "mailto:albanbyamugisha@gmail.com",
+      "show": true
+    },
+    {
+      "label": "Phone",
+      "icon": "phone-portrait-outline",
+      "value": "+256 769 858 515",
+      "link": "tel:+256769858515",
+      "show": true
+    },
+    {
+      "label": "University",
+      "icon": "school-outline",
+      "value": "MUST, class of 2029",
+      "link": "",
+      "show": true
+    },
+    {
+      "label": "Location",
+      "icon": "location-outline",
+      "value": "Mbarara, Uganda",
+      "link": "",
+      "show": true
+    }
+  ],
+  "social": [
+    {
+      "label": "WhatsApp",
+      "url": "https://wa.me/256748611252",
+      "icon": "whatsapp",
+      "show": true
+    },
+    {
+      "label": "Call",
+      "url": "tel:+256769858515",
+      "icon": "call",
+      "show": true
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/albanbyamugisha",
+      "icon": "github",
+      "show": true
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/albanbyamugisha/",
+      "icon": "linkedin",
+      "show": true
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@albanbyamugisha",
+      "icon": "youtube",
+      "show": true
+    },
+    {
+      "label": "Telegram",
+      "url": "https://t.me/albanbyamugisha",
+      "icon": "telegram",
+      "show": true
+    },
+    {
+      "label": "Discord",
+      "url": "https://discord.com/users/1412842818451275880",
+      "icon": "discord",
+      "show": true
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/albanbyamugisha",
+      "icon": "x",
+      "show": true
+    },
+    {
+      "label": "Threads",
+      "url": "https://threads.net/@albanbyamugisha",
+      "icon": "threads",
+      "show": true
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/albanbyamugisha",
+      "icon": "instagram",
+      "show": true
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/Byamugisha.Alban",
+      "icon": "facebook",
+      "show": true
+    },
+    {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@albanbyamugisha",
+      "icon": "tiktok",
+      "show": true
+    }
+  ],
+  "cv_file": "/documents/byamugisha-alban-cv.pdf",
+  "menu": [
+    {
+      "label": "About",
+      "url": "/",
+      "icon": "person-outline",
+      "show": true
+    },
+    {
+      "label": "Resume",
+      "url": "/resume/",
+      "icon": "document-text-outline",
+      "show": true
+    },
+    {
+      "label": "Projects",
+      "url": "/projects/",
+      "icon": "folder-open-outline",
+      "show": true
+    },
+    {
+      "label": "Certificates",
+      "url": "/certificates/",
+      "icon": "ribbon-outline",
+      "show": true
+    },
+    {
+      "label": "Blog",
+      "url": "/blog/",
+      "icon": "newspaper-outline",
+      "show": true
+    },
+    {
+      "label": "Contact",
+      "url": "mailto:albanbyamugisha@gmail.com",
+      "icon": "mail-outline",
+      "show": true
+    }
+  ]
+}

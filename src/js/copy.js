@@ -1,1 +1,1 @@
-document.querySelector('[data-copy]').onclick=async e=>{const s=e.currentTarget.querySelector('span');try{await navigator.clipboard.writeText(location.href);s.textContent='Link copied'}catch{s.textContent='Copy the link from the address bar'}}
+document.querySelector('[data-copy]').onclick=async e=>{const s=e.currentTarget.querySelector('span');try{await navigator.clipboard.writeText(location.href);s.textContent=e.currentTarget.dataset.done}catch{s.textContent=e.currentTarget.dataset.failed}}

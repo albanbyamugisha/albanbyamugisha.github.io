@@ -1,17 +1,17 @@
 ---
-layout: "layouts/base.njk"
-permalink: "/resume/"
-nav: "/resume/"
-pageTitle: "Resume | Alban Byamugisha"
-pageDescription: "Education, experience and skills of Alban Byamugisha, software engineering student."
+layout: layouts/base.njk
+permalink: /resume/
+nav: /resume/
 ---
 {%- from "partials/macros.njk" import chip, icon, sectionHead with context -%}
-{%- macro timeline(iconName, title, items) -%}
+{%- macro timeline(show, iconName, title, items) -%}
+{%- if show and items.length -%}
 <section class="timeline"><div class="title-wrapper"><div class="icon-box">{{ icon(iconName) }}</div><h3 class="h3">{{ title }}</h3></div><ol class="timeline-list">{% for i in items %}<li class="timeline-item"><h4 class="h4 timeline-item-title">{{ i.head }}</h4><span>{{ i.period or i.when }}</span><p class="timeline-text">{{ i.detail }}</p></li>{% endfor %}</ol></section>
+{%- endif -%}
 {%- endmacro -%}
-<article class="resume active"><div class="print-head"><strong>{{ profile.name }}</strong><span>{{ profile.title }}, {{ profile.location }}</span><span>{{ profile.email }} | {{ profile.phones[0] }} | {% for s in profile.social %}{% if s.icon == "github" or s.icon == "linkedin" %}{{ s.url | host }} | {% endif %}{% endfor %}{{ site.url | host }}</span></div><header><h2 class="h2 article-title">Resume</h2></header><div class="btn-row"><a class="form-btn solid" href="{{ profile.cv_file }}">{{ icon("download-outline") }}<span>Download CV</span></a><button class="form-btn" data-print>{{ icon("print-outline") }}<span>Print or save as PDF</span></button></div>
-{{ timeline("school-outline", "Education", resume.education | headed("school", "place")) }}
-{{ timeline("briefcase-outline", "Experience and leadership", resume.experience | headed("role", "organisation")) }}
-<section class="section-space">{{ sectionHead("construct-outline", "Skills") }}<div class="skill-groups">{% for g in resume.skills %}<div class="content-card"><h4 class="h4">{{ g.group }}</h4><div class="chips">{% for i in g.items %}{% set id = i | techId(techs) %}{% if id %}{{ chip(id, i) }}{% else %}<span class="chip">{{ i }}</span>{% endif %}{% endfor %}</div></div>{% endfor %}</div></section>
-{{ timeline("trophy-outline", "Competitions", resume.competitions | headed("name", "")) }}
-<section class="section-space">{{ sectionHead("chatbubbles-outline", "Languages") }}<div class="chips">{% for l in resume.languages %}<span class="chip">{{ l.name }}{% if l.level %}, {{ l.level }}{% endif %}</span>{% endfor %}</div></section></article>
+<article class="resume active"><div class="print-head"><strong>{{ settings.name }}</strong><span>{{ settings.title }}{% for c in settings.contacts | shown %}{% if c.label == "Location" %}, {{ c.value }}{% endif %}{% endfor %}</span><span>{% for c in settings.contacts | shown %}{% if c.link.startsWith("mailto:") or c.link.startsWith("tel:") %}{{ c.value }} | {% endif %}{% endfor %}{% for s in settings.social | shown %}{% if s.icon == "github" or s.icon == "linkedin" %}{{ s.url | host }} | {% endif %}{% endfor %}{{ site.url | host }}</span></div><header><h2 class="h2 article-title">{{ resume.heading }}</h2></header>{% if (resume.buttons | shown).length %}<div class="btn-row">{% for b in resume.buttons | shown %}{% if b.style == "print" %}<button class="form-btn" data-print>{{ icon(b.icon) }}<span>{{ b.label }}</span></button>{% else %}<a class="form-btn{% if b.style == 'solid' %} solid{% endif %}" href="{{ b.url }}">{{ icon(b.icon) }}<span>{{ b.label }}</span></a>{% endif %}{% endfor %}</div>{% endif %}
+{{ timeline(resume.show_education, resume.education_icon, resume.education_heading, resume.education | headed("school", "place")) }}
+{{ timeline(resume.show_experience, resume.experience_icon, resume.experience_heading, resume.experience | headed("role", "organisation")) }}
+{% if resume.show_skills and resume.skills.length %}<section class="section-space">{{ sectionHead(resume.skills_icon, resume.skills_heading) }}<div class="skill-groups">{% for g in resume.skills %}<div class="content-card"><h4 class="h4">{{ g.group }}</h4><div class="chips">{% for i in g.items %}{% set id = i | techId(techs) %}{% if id %}{{ chip(id, i) }}{% else %}<span class="chip">{{ i }}</span>{% endif %}{% endfor %}</div></div>{% endfor %}</div></section>{% endif %}
+{{ timeline(resume.show_competitions, resume.competitions_icon, resume.competitions_heading, resume.competitions | headed("name", "")) }}
+{% if resume.show_languages and resume.languages.length %}<section class="section-space">{{ sectionHead(resume.languages_icon, resume.languages_heading) }}<div class="chips">{% for l in resume.languages %}<span class="chip">{{ l.name }}{% if l.level %}, {{ l.level }}{% endif %}</span>{% endfor %}</div></section>{% endif %}</article>
