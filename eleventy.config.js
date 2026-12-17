@@ -26,7 +26,7 @@ const live = (item) => showDrafts || !item.data.draft;
 const newestFirst = (a, b) => dateKey(b.data.date).localeCompare(dateKey(a.data.date)) || a.fileSlug.localeCompare(b.fileSlug);
 const hasPage = (item) => item.data.permalink !== false;
 
-import { readFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 
 const ICON_DIR = new URL("./node_modules/ionicons/dist/svg/", import.meta.url);
 const iconCache = new Map();
@@ -95,6 +95,16 @@ export default function (eleventyConfig) {
     "src/credentials": "credentials",
     "src/robots.txt": "robots.txt",
     "src/.nojekyll": ".nojekyll",
+  });
+
+  // The CV chosen in Site settings is always served at this one address, whatever the uploaded file is called.
+  // Links already shared with employers then open the newest CV.
+  const CV_ADDRESS = "documents/byamugisha-alban-cv.pdf";
+  eleventyConfig.on("eleventy.after", ({ directories }) => {
+    const { cv_file } = JSON.parse(readFileSync(new URL("./src/_data/settings.json", import.meta.url), "utf8"));
+    if (!cv_file) return;
+    mkdirSync(directories.output + "documents", { recursive: true });
+    copyFileSync(new URL("./src" + cv_file, import.meta.url), directories.output + CV_ADDRESS);
   });
 
   // Eleventy skips draft: true in a normal build by itself. Switch that off: the rules above decide.
