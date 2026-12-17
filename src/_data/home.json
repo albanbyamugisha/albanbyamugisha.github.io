@@ -4,13 +4,13 @@
     "description": "Portfolio of Alban Byamugisha, a software engineering student at Mbarara University of Science and Technology in Uganda.",
     "share_image": ""
   },
+  "show_about": true,
   "about_heading": "About me",
   "about": [
     "I am an aspiring software engineer based in Mbarara, Uganda, and I enjoy turning everyday problems into working software. I have built desktop and web projects on my own and with classmates, from an IT request system in Java to a map that explains what an IP address can and cannot tell you.",
-    "I learn best by building. I ask questions, test what I make and write down what still needs work, so each project teaches me something for the next one.",
+    "I learn best by building. I ask questions, test what I make and write down what still needs work, so each project teaches me something for the next new one.",
     "I would like to join a team where I can contribute, take feedback and keep growing as an engineer."
   ],
-  "show_about": true,
   "show_now": true,
   "now_heading": "Now",
   "now_icon": "time-outline",
@@ -32,8 +32,8 @@
     }
   ],
   "show_services": true,
-  "services_icon": "construct-outline",
   "services_heading": "What I work on",
+  "services_icon": "construct-outline",
   "services": [
     {
       "icon": "desktop-outline",
@@ -61,8 +61,8 @@
     }
   ],
   "show_technologies": true,
-  "technologies_icon": "layers-outline",
   "technologies_heading": "Technologies",
+  "technologies_icon": "layers-outline",
   "technologies": [
     {
       "tech": "java",
