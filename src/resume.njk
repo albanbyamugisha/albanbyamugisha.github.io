@@ -1,0 +1,17 @@
+---
+layout: "layouts/base.njk"
+permalink: "/resume/"
+nav: "/resume/"
+pageTitle: "Resume | Alban Byamugisha"
+pageDescription: "Education, experience and skills of Alban Byamugisha, software engineering student."
+---
+{%- from "partials/macros.njk" import chip, icon, sectionHead with context -%}
+{%- macro timeline(iconName, title, items) -%}
+<section class="timeline"><div class="title-wrapper"><div class="icon-box">{{ icon(iconName) }}</div><h3 class="h3">{{ title }}</h3></div><ol class="timeline-list">{% for i in items %}<li class="timeline-item"><h4 class="h4 timeline-item-title">{{ i.title }}</h4><span>{{ i.when }}</span><p class="timeline-text">{{ i.text }}</p></li>{% endfor %}</ol></section>
+{%- endmacro -%}
+<article class="resume active"><div class="print-head"><strong>{{ profile.name }}</strong><span>{{ profile.title }}, {{ profile.location }}</span><span>{{ profile.email }} | {{ profile.phones[0].label }} | {% for s in profile.social %}{% if s.icon == "github" or s.icon == "linkedin" %}{{ s.url | host }} | {% endif %}{% endfor %}{{ site.url | host }}</span></div><header><h2 class="h2 article-title">Resume</h2></header><div class="btn-row"><a class="form-btn solid" href="{{ profile.cv_file }}">{{ icon("download-outline") }}<span>Download CV</span></a><button class="form-btn" data-print>{{ icon("print-outline") }}<span>Print or save as PDF</span></button></div>
+{{ timeline("school-outline", "Education", resume.education) }}
+{{ timeline("briefcase-outline", "Experience and leadership", resume.experience) }}
+<section class="section-space">{{ sectionHead("construct-outline", "Skills") }}<div class="skill-groups">{% for g in resume.skills %}<div class="content-card"><h4 class="h4">{{ g.group }}</h4><div class="chips">{% for i in g.items %}{% if i.id %}{{ chip(i.id, i.label) }}{% else %}<span class="chip">{{ i.label }}</span>{% endif %}{% endfor %}</div></div>{% endfor %}</div></section>
+{{ timeline("trophy-outline", "Competitions", resume.competitions) }}
+<section class="section-space">{{ sectionHead("chatbubbles-outline", "Languages") }}<div class="chips">{% for l in resume.languages %}<span class="chip">{{ l }}</span>{% endfor %}</div></section></article>
