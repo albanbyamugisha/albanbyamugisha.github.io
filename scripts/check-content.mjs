@@ -155,7 +155,7 @@ for (const t of readJson(TECH).technologies) {
 }
 const home = readJson("src/_data/home.json");
 for (const t of home.technologies || []) if (!techs.has(t.tech)) bad("src/_data/home.json", "technologies", 'the technology "' + t.tech + '" is not on the Technologies screen.');
-for (const f of ["/", "/resume/", "/projects/", "/certificates/", "/blog/"]) claim(f, "a built-in page");
+for (const f of ["/", "/resume/", "/projects/", "/certificates/", "/blog/", "/contact/"]) claim(f, "a built-in page");
 for (const r of readJson("src/_data/redirects.json").redirects) {
   if (!r.from || !r.from.startsWith("/") || !r.from.endsWith("/")) bad("src/_data/redirects.json", "from", '"' + r.from + '" must start and end with /.');
   if (!r.to) bad("src/_data/redirects.json", "to", "each redirect needs a place to go.");
