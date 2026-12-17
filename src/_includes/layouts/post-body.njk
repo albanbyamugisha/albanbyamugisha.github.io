@@ -1,0 +1,4 @@
+{%- from "partials/macros.njk" import icon with context -%}
+{%- set L = labels.post_page -%}
+{%- set cat = categories.post_categories | byKey(category) -%}
+<article class="detail active"><a class="back-link" href="/blog/">{{ icon("arrow-back-outline") }} {{ L.back }}</a><header><h2 class="h2 article-title">{{ title }}</h2></header><div class="blog-meta"><p class="blog-category">{{ cat.label or category }}</p><span class="dot"></span><time datetime="{{ date | isoDate }}">{{ date | longDate }}</time></div>{% if cover %}<figure class="shot"><img src="{{ cover }}" alt="{{ cover_alt }}" style="max-height:360px;object-fit:cover"></figure>{% endif %}<section class="prose">{{ content | safe }}</section>{% if linkedin_url %}<div class="btn-row"><a class="form-btn" href="{{ linkedin_url }}">{{ icon("logo-linkedin") }}<span>{{ L.linkedin }}</span></a></div>{% endif %}</article>

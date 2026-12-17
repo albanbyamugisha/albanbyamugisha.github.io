@@ -1,0 +1,1666 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.10.0/schema/sveltia-cms.json
+#
+# Sveltia CMS settings for albanbyamugisha.github.io
+# Edits are saved to the "main" branch (development). The live site is "prod".
+# This file is public. Do not put tokens or passwords in it.
+
+backend:
+  name: github
+  repo: albanbyamugisha/albanbyamugisha.github.io
+  branch: main
+  # Sign-in: access token only. To add a sign-in service later, see docs/editing.md.
+  auth_methods: [token]
+  commit_messages:
+    create: 'Add {{collection}}: {{slug}}'
+    update: 'Update {{collection}}: {{slug}}'
+    delete: 'Delete {{collection}}: {{slug}}'
+    uploadMedia: 'Add file {{path}}'
+    updateMedia: 'Update file details {{path}}'
+    deleteMedia: 'Delete file {{path}}'
+
+app_title: Alban's site editor
+site_url: https://albanbyamugisha.github.io
+display_url: https://albanbyamugisha.github.io
+
+# Only the "main" branch is edited here, so there is no review step.
+publish_mode: simple
+
+# Uploaded images go here in the repository and are served from /img/uploads/.
+media_folder: /src/img/uploads
+public_folder: /img/uploads
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 5242880 # 5 MB. Bigger files are refused.
+      slugify_filename: true # "My Photo (1).PNG" becomes "my-photo-1.png"
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1600 # Wider images are scaled down. Smaller ones are kept as they are.
+
+slug:
+  encoding: ascii
+
+editor:
+  preview: false # There is no live preview. Check the page after the site is built.
+
+collections:
+  - name: site
+    label: Site settings and pages
+    label_singular: Screen
+    icon: settings
+    description: Name, menu, contacts, home page, resume, labels, categories, technologies and redirects.
+    files:
+      - name: settings
+        label: Site settings
+        file: /src/_data/settings.json
+        format: json
+        fields:
+          - name: name
+            label: Your name
+            widget: string
+            required: true
+            hint: Shown in the sidebar and at the end of every page title.
+          - name: title
+            label: Title under your name
+            widget: string
+            required: true
+          - name: site_url
+            label: Site address
+            widget: string
+            required: true
+            pattern:
+              - ^https://[^/]+/?$
+              - Start with https:// and give the address only
+            hint: The public address of the site. Used for share links and the sitemap.
+          - name: share_image
+            label: Share image for pages without their own
+            widget: image
+            required: true
+          - name: favicon
+            label: Small browser icon
+            widget: image
+            required: true
+          - name: apple_touch_icon
+            label: Phone home-screen icon
+            widget: image
+            required: true
+          - name: avatar
+            label: Your photo
+            widget: image
+            required: true
+          - name: avatar_alt
+            label: Photo description
+            widget: string
+            required: true
+            hint: Read out for people who cannot see the photo.
+          - name: contacts
+            label: Contacts in the sidebar
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: label
+                label: Label
+                widget: string
+                required: true
+                hint: For example Email or Phone.
+              - name: icon
+                label: Icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+              - name: value
+                label: Text shown
+                widget: string
+                required: true
+              - name: link
+                label: Link
+                widget: string
+                required: false
+                hint: 'Start with mailto: for email or tel: for phone. Leave empty for plain text.'
+              - name: show
+                label: Show on site
+                widget: boolean
+                default: true
+            summary: '{{label}}: {{value}}'
+            label_singular: contact
+          - name: social
+            label: Social links
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: label
+                label: Name
+                widget: string
+                required: true
+              - name: url
+                label: Web address
+                widget: string
+                required: true
+                pattern:
+                  - ^(https?://|tel:|mailto:)
+                  - Start with https://
+              - name: icon
+                label: Icon
+                widget: string
+                required: true
+                hint: 'For a known network use its name in lowercase: whatsapp, call, github, linkedin, youtube, telegram, discord, x, threads, instagram, facebook, tiktok. For a new one use an Ionicons name such as logo-twitch.'
+              - name: show
+                label: Show on site
+                widget: boolean
+                default: true
+            summary: '{{label}}'
+            label_singular: link
+          - name: cv_file
+            label: CV file
+            widget: file
+            required: false
+          - name: menu
+            label: Menu
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: label
+                label: Text
+                widget: string
+                required: true
+              - name: url
+                label: Link
+                widget: string
+                required: true
+                hint: For example /resume/ or mailto:you@example.com.
+              - name: icon
+                label: Icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+              - name: show
+                label: Show on site
+                widget: boolean
+                default: true
+            summary: '{{label}}'
+            label_singular: menu item
+      - name: home
+        label: Home page
+        file: /src/_data/home.json
+        format: json
+        fields:
+          - name: seo
+            label: Search and sharing
+            widget: object
+            collapsed: true
+            fields:
+              - name: title
+                label: Page title (shown in the browser tab and search results)
+                widget: string
+                required: true
+              - name: description
+                label: Search description
+                widget: text
+                required: true
+              - name: share_image
+                label: Share image
+                widget: image
+                required: false
+                hint: The picture shown when the page is shared. Leave empty to use the site share image.
+          - name: show_about
+            label: Show the About section
+            widget: boolean
+            default: true
+          - name: about_heading
+            label: About heading
+            widget: string
+            required: true
+          - name: about
+            label: About text
+            widget: list
+            required: false
+            field:
+              name: item
+              label: Paragraph
+              widget: string
+            label_singular: paragraph
+          - name: show_now
+            label: Show the Now box
+            widget: boolean
+            default: true
+          - name: now_heading
+            label: Now heading
+            widget: string
+            required: true
+          - name: now_icon
+            label: Now icon
+            widget: string
+            required: false
+            hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+          - name: now
+            label: Now text
+            widget: text
+            required: false
+          - name: buttons
+            label: Buttons
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: label
+                label: Text
+                widget: string
+                required: true
+              - name: url
+                label: Link
+                widget: string
+                required: true
+              - name: icon
+                label: Icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+              - name: style
+                label: Look
+                widget: select
+                options:
+                  - label: Filled
+                    value: solid
+                  - label: Outline
+                    value: plain
+                default: plain
+              - name: show
+                label: Show on site
+                widget: boolean
+                default: true
+            summary: '{{label}}'
+            label_singular: button
+          - name: show_services
+            label: Show the What I work on section
+            widget: boolean
+            default: true
+          - name: services_heading
+            label: Heading for What I work on
+            widget: string
+            required: true
+          - name: services_icon
+            label: Icon for What I work on
+            widget: string
+            required: false
+            hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+          - name: services
+            label: What I work on
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: icon
+                label: Icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+              - name: title
+                label: Title
+                widget: string
+                required: true
+              - name: text
+                label: Text
+                widget: text
+                required: true
+              - name: show
+                label: Show on site
+                widget: boolean
+                default: true
+            summary: '{{title}}'
+            label_singular: item
+          - name: show_technologies
+            label: Show the Technologies section
+            widget: boolean
+            default: true
+          - name: technologies_heading
+            label: Heading for Technologies
+            widget: string
+            required: true
+          - name: technologies_icon
+            label: Icon for Technologies
+            widget: string
+            required: false
+            hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+          - name: technologies
+            label: Technologies shown
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: tech
+                label: Technology
+                widget: relation
+                collection: site
+                file: technologies
+                value_field: technologies.*.id
+                search_fields:
+                  - technologies.*.label
+                display_fields:
+                  - technologies.*.label
+                hint: Choose from the Technologies list. To add a new one, add it there first.
+              - name: show
+                label: Show on site
+                widget: boolean
+                default: true
+            summary: '{{tech}}'
+            label_singular: technology
+      - name: labels
+        label: Page headings and labels
+        file: /src/_data/labels.json
+        format: json
+        fields:
+          - name: title_separator
+            label: Between page name and your name in tab titles
+            widget: string
+            required: true
+            hint: For example " | ". Keep the spaces.
+          - name: all
+            label: Word for "All" in filters
+            widget: string
+            required: true
+          - name: sort
+            label: Sort menu
+            widget: object
+            collapsed: true
+            fields:
+              - name: label
+                label: Label
+                widget: string
+                required: true
+              - name: newest
+                label: Newest first
+                widget: string
+                required: true
+              - name: oldest
+                label: Oldest first
+                widget: string
+                required: true
+              - name: az
+                label: A to Z
+                widget: string
+                required: true
+          - name: sidebar
+            label: Sidebar
+            widget: object
+            collapsed: true
+            fields:
+              - name: show_contacts
+                label: Show contacts button
+                widget: string
+                required: true
+              - name: theme_toggle
+                label: Light and dark switch (read out by screen readers)
+                widget: string
+                required: true
+          - name: lightbox
+            label: Enlarged picture
+            widget: object
+            collapsed: true
+            fields:
+              - name: label
+                label: Window label
+                widget: string
+                required: true
+              - name: close
+                label: Close button label
+                widget: string
+                required: true
+              - name: enlarge
+                label: Enlarge button label
+                widget: string
+                required: true
+          - name: projects_page
+            label: Projects list page
+            widget: object
+            collapsed: true
+            fields:
+              - name: seo
+                label: Search and sharing
+                widget: object
+                collapsed: true
+                fields:
+                  - name: title
+                    label: Page title (shown in the browser tab and search results)
+                    widget: string
+                    required: true
+                  - name: description
+                    label: Search description
+                    widget: text
+                    required: true
+                  - name: share_image
+                    label: Share image
+                    widget: image
+                    required: false
+                    hint: The picture shown when the page is shared. Leave empty to use the site share image.
+              - name: heading
+                label: Heading
+                widget: string
+                required: true
+              - name: count_one
+                label: Word for one item
+                widget: string
+                required: true
+              - name: count_many
+                label: Word for many items
+                widget: string
+                required: true
+              - name: tech_filter
+                label: Technology filter label
+                widget: string
+                required: true
+          - name: certificates_page
+            label: Certificates list page
+            widget: object
+            collapsed: true
+            fields:
+              - name: seo
+                label: Search and sharing
+                widget: object
+                collapsed: true
+                fields:
+                  - name: title
+                    label: Page title (shown in the browser tab and search results)
+                    widget: string
+                    required: true
+                  - name: description
+                    label: Search description
+                    widget: text
+                    required: true
+                  - name: share_image
+                    label: Share image
+                    widget: image
+                    required: false
+                    hint: The picture shown when the page is shared. Leave empty to use the site share image.
+              - name: heading
+                label: Heading
+                widget: string
+                required: true
+              - name: count_one
+                label: Word for one item
+                widget: string
+                required: true
+              - name: count_many
+                label: Word for many items
+                widget: string
+                required: true
+              - name: issuer_filter
+                label: Issuer filter label
+                widget: string
+                required: true
+              - name: verify
+                label: Verify link
+                widget: string
+                required: true
+              - name: view
+                label: View link
+                widget: string
+                required: true
+          - name: blog_page
+            label: Blog list page
+            widget: object
+            collapsed: true
+            fields:
+              - name: seo
+                label: Search and sharing
+                widget: object
+                collapsed: true
+                fields:
+                  - name: title
+                    label: Page title (shown in the browser tab and search results)
+                    widget: string
+                    required: true
+                  - name: description
+                    label: Search description
+                    widget: text
+                    required: true
+                  - name: share_image
+                    label: Share image
+                    widget: image
+                    required: false
+                    hint: The picture shown when the page is shared. Leave empty to use the site share image.
+              - name: heading
+                label: Heading
+                widget: string
+                required: true
+              - name: count_one
+                label: Word for one item
+                widget: string
+                required: true
+              - name: count_many
+                label: Word for many items
+                widget: string
+                required: true
+          - name: project_page
+            label: Project pages
+            widget: object
+            collapsed: true
+            fields:
+              - name: back
+                label: Back link
+                widget: string
+                required: true
+              - name: list_link
+                label: Name of the list in the previous and next links
+                widget: string
+                required: true
+              - name: previous
+                label: Previous
+                widget: string
+                required: true
+              - name: next
+                label: Next
+                widget: string
+                required: true
+              - name: pager_label
+                label: Previous and next links (screen readers)
+                widget: string
+                required: true
+              - name: glance_role
+                label: Role label
+                widget: string
+                required: true
+              - name: glance_team
+                label: Team label
+                widget: string
+                required: true
+              - name: glance_when
+                label: When label
+                widget: string
+                required: true
+              - name: glance_course
+                label: Course label
+                widget: string
+                required: true
+              - name: problem
+                label: Problem heading
+                widget: string
+                required: true
+              - name: solution
+                label: Solution heading
+                widget: string
+                required: true
+              - name: approach
+                label: Approach heading
+                widget: string
+                required: true
+              - name: design_choices
+                label: Design choices heading
+                widget: string
+                required: true
+              - name: col_problem
+                label: Table column 1
+                widget: string
+                required: true
+              - name: col_choice
+                label: Table column 2
+                widget: string
+                required: true
+              - name: col_where
+                label: Table column 3
+                widget: string
+                required: true
+              - name: outcome
+                label: Outcome heading
+                widget: string
+                required: true
+              - name: limitations
+                label: Limitations heading
+                widget: string
+                required: true
+              - name: next_steps
+                label: Next steps heading
+                widget: string
+                required: true
+              - name: roles_default
+                label: Roles heading when a project has none
+                widget: string
+                required: true
+              - name: problem_icon
+                label: Problem icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+              - name: solution_icon
+                label: Solution icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+              - name: approach_icon
+                label: Approach icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+              - name: outcome_icon
+                label: Outcome icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+              - name: limitations_icon
+                label: Limitations icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+              - name: next_steps_icon
+                label: Next steps icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+              - name: roles_icon
+                label: Team roles icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+              - name: roles_icon_solo
+                label: Solo roles icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+              - name: back_icon
+                label: Back arrow icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+              - name: enlarge_icon
+                label: Enlarge icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+          - name: certificate_page
+            label: Certificate pages
+            widget: object
+            collapsed: true
+            fields:
+              - name: back
+                label: Back link
+                widget: string
+                required: true
+              - name: previous
+                label: Previous
+                widget: string
+                required: true
+              - name: next
+                label: Next
+                widget: string
+                required: true
+              - name: pager_label
+                label: Previous and next links (screen readers)
+                widget: string
+                required: true
+              - name: issued_by
+                label: Issued by label
+                widget: string
+                required: true
+              - name: date
+                label: Date label
+                widget: string
+                required: true
+              - name: type
+                label: Type label
+                widget: string
+                required: true
+              - name: verify
+                label: Verify button
+                widget: string
+                required: true
+              - name: download
+                label: Download button
+                widget: string
+                required: true
+              - name: copy_link
+                label: Copy link button
+                widget: string
+                required: true
+              - name: link_copied
+                label: Message after copying
+                widget: string
+                required: true
+              - name: copy_failed
+                label: Message if copying fails
+                widget: string
+                required: true
+              - name: image_alt
+                label: Picture description
+                widget: string
+                required: true
+                hint: Use {title} and {name} where the certificate title and your name go.
+          - name: post_page
+            label: Blog post pages
+            widget: object
+            collapsed: true
+            fields:
+              - name: back
+                label: Back link
+                widget: string
+                required: true
+              - name: linkedin
+                label: LinkedIn button
+                widget: string
+                required: true
+              - name: cover_alt_default
+                label: Default cover description
+                widget: string
+                required: true
+          - name: not_found
+            label: Page not found
+            widget: object
+            collapsed: true
+            fields:
+              - name: title
+                label: Tab title
+                widget: string
+                required: true
+              - name: heading
+                label: Heading
+                widget: string
+                required: true
+              - name: text
+                label: Text before the link
+                widget: string
+                required: true
+              - name: link_label
+                label: Link text
+                widget: string
+                required: true
+          - name: redirect
+            label: Pages that forward to another address
+            widget: object
+            collapsed: true
+            fields:
+              - name: title
+                label: Tab title
+                widget: string
+                required: true
+              - name: text
+                label: Text before the link
+                widget: string
+                required: true
+              - name: link_label
+                label: Link text
+                widget: string
+                required: true
+      - name: resume
+        label: Resume
+        file: /src/_data/resume.json
+        format: json
+        fields:
+          - name: seo
+            label: Search and sharing
+            widget: object
+            collapsed: true
+            fields:
+              - name: title
+                label: Page title (shown in the browser tab and search results)
+                widget: string
+                required: true
+              - name: description
+                label: Search description
+                widget: text
+                required: true
+              - name: share_image
+                label: Share image
+                widget: image
+                required: false
+                hint: The picture shown when the page is shared. Leave empty to use the site share image.
+          - name: heading
+            label: Heading
+            widget: string
+            required: true
+          - name: buttons
+            label: Buttons
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: label
+                label: Text
+                widget: string
+                required: true
+              - name: url
+                label: Link
+                widget: string
+                required: false
+                hint: Leave empty for the print button.
+              - name: icon
+                label: Icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+              - name: style
+                label: Look
+                widget: select
+                options:
+                  - label: Filled
+                    value: solid
+                  - label: Outline
+                    value: plain
+                  - label: Print the page
+                    value: print
+                default: plain
+              - name: show
+                label: Show on site
+                widget: boolean
+                default: true
+            summary: '{{label}}'
+            label_singular: button
+          - name: show_education
+            label: Show the Education section
+            widget: boolean
+            default: true
+          - name: education_heading
+            label: Heading for Education
+            widget: string
+            required: true
+          - name: education_icon
+            label: Icon for Education
+            widget: string
+            required: false
+            hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+          - name: education
+            label: Education
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: school
+                label: School or university
+                widget: string
+                required: true
+              - name: place
+                label: Place
+                widget: string
+                required: false
+              - name: period
+                label: Years
+                widget: string
+                required: true
+              - name: detail
+                label: Qualification
+                widget: text
+                required: false
+            summary: '{{school}}'
+            label_singular: row
+          - name: show_experience
+            label: Show the Experience and leadership section
+            widget: boolean
+            default: true
+          - name: experience_heading
+            label: Heading for Experience and leadership
+            widget: string
+            required: true
+          - name: experience_icon
+            label: Icon for Experience and leadership
+            widget: string
+            required: false
+            hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+          - name: experience
+            label: Experience and leadership
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: role
+                label: Role
+                widget: string
+                required: true
+              - name: organisation
+                label: Organisation
+                widget: string
+                required: false
+              - name: period
+                label: When
+                widget: string
+                required: true
+              - name: detail
+                label: What I do
+                widget: text
+                required: false
+            summary: '{{role}}'
+            label_singular: row
+          - name: show_skills
+            label: Show the Skills section
+            widget: boolean
+            default: true
+          - name: skills_heading
+            label: Heading for Skills
+            widget: string
+            required: true
+          - name: skills_icon
+            label: Icon for Skills
+            widget: string
+            required: false
+            hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+          - name: skills
+            label: Skills
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: group
+                label: Group name
+                widget: string
+                required: true
+              - name: items
+                label: Skills in this group
+                widget: list
+                required: true
+                field:
+                  name: item
+                  label: Skill
+                  widget: string
+                hint: A skill whose name matches a technology shows that technology logo.
+            summary: '{{group}}'
+            label_singular: row
+          - name: show_competitions
+            label: Show the Competitions section
+            widget: boolean
+            default: true
+          - name: competitions_heading
+            label: Heading for Competitions
+            widget: string
+            required: true
+          - name: competitions_icon
+            label: Icon for Competitions
+            widget: string
+            required: false
+            hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+          - name: competitions
+            label: Competitions
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: name
+                label: Name
+                widget: string
+                required: true
+              - name: when
+                label: When
+                widget: string
+                required: false
+              - name: detail
+                label: What happened
+                widget: text
+                required: false
+            summary: '{{name}}'
+            label_singular: row
+          - name: show_languages
+            label: Show the Languages section
+            widget: boolean
+            default: true
+          - name: languages_heading
+            label: Heading for Languages
+            widget: string
+            required: true
+          - name: languages_icon
+            label: Icon for Languages
+            widget: string
+            required: false
+            hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+          - name: languages
+            label: Languages
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: name
+                label: Language
+                widget: string
+                required: true
+              - name: level
+                label: Level
+                widget: string
+                required: false
+            summary: '{{name}}'
+            label_singular: row
+      - name: categories
+        label: Categories
+        file: /src/_data/categories.json
+        format: json
+        fields:
+          - name: project_categories
+            label: Project categories
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: key
+                label: Key
+                widget: string
+                required: true
+                pattern:
+                  - ^[a-z0-9-]+$
+                  - Lowercase letters, numbers and hyphens only
+                hint: 'Used inside project files. Do not rename a key that is in use: projects with the old key would lose their category. Add a new category and move the projects instead.'
+              - name: label
+                label: Filter button text
+                widget: string
+                required: true
+              - name: tag
+                label: Tag on the card
+                widget: string
+                required: true
+              - name: icon
+                label: Icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+            summary: '{{label}}'
+            label_singular: category
+          - name: post_categories
+            label: Post categories
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: key
+                label: Key
+                widget: string
+                required: true
+                pattern:
+                  - ^[a-z0-9-]+$
+                  - Lowercase letters, numbers and hyphens only
+                hint: Do not rename a key that is in use. Add a new category instead.
+              - name: label
+                label: Name shown
+                widget: string
+                required: true
+            summary: '{{label}}'
+            label_singular: category
+          - name: certificate_categories
+            label: Certificate categories
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: key
+                label: Key
+                widget: string
+                required: true
+                pattern:
+                  - ^[a-z0-9-]+$
+                  - Lowercase letters, numbers and hyphens only
+                hint: Do not rename a key that is in use. Add a new category instead.
+              - name: label
+                label: Filter button text
+                widget: string
+                required: true
+              - name: type
+                label: Type shown on the certificate page
+                widget: string
+                required: true
+            summary: '{{label}}'
+            label_singular: category
+      - name: technologies
+        label: Technologies
+        file: /src/_data/technologies.json
+        format: json
+        fields:
+          - name: technologies
+            label: Technologies
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: id
+                label: Key
+                widget: string
+                required: true
+                pattern:
+                  - ^[a-z0-9-]+$
+                  - Lowercase letters, numbers and hyphens only
+                hint: Used inside project files. Do not rename a key that is in use. The built-in logos use keys such as java, mysql and html5.
+              - name: label
+                label: Name shown
+                widget: string
+                required: true
+              - name: brand
+                label: Logo colour
+                widget: string
+                required: true
+                pattern:
+                  - ^#[0-9a-fA-F]{6}$
+                  - 'Write a colour like #E76F00'
+              - name: logo
+                label: Uploaded logo (SVG or PNG)
+                widget: image
+                accept: 'image/svg+xml,image/png'
+                required: false
+                hint: Leave empty to use the built-in logo with the same key. Upload a simple one-colour logo on a transparent background. It is coloured with the logo colour.
+            summary: '{{label}}'
+            label_singular: technology
+      - name: redirects
+        label: Redirects
+        file: /src/_data/redirects.json
+        format: json
+        fields:
+          - name: redirects
+            label: Old addresses that forward to a new one
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: from
+                label: Old address
+                widget: string
+                required: true
+                pattern:
+                  - ^/.*/$
+                  - Start and end with /, for example /old-page/
+              - name: to
+                label: Forward to
+                widget: string
+                required: true
+                hint: For example /blog/.
+            summary: '{{from}} to {{to}}'
+            label_singular: redirect
+
+  # ---------------------------------------------------------------- Projects
+  - name: projects
+    label: Projects
+    label_singular: Project
+    description: Each project becomes a card on the home page and a page at /projects/name/.
+    icon: work
+    folder: /src/content/projects
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    identifier_field: title
+    slug:
+      template: '{{slug}}'
+      editable: [create] # The web address is fixed once the project is saved.
+      hint: The last part of the web address, for example geopulse. Lowercase letters, numbers and hyphens only.
+      pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, numbers and hyphens only']
+    summary: '{{title}} ({{category}}, {{date}})'
+    preview_path: /projects/{{slug}}/
+    sortable_fields: [title, date, category]
+    fields:
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: true
+        required: true
+        hint: 'On: the project is hidden from the site. Turn it off when it is ready to publish.'
+
+      - name: title
+        label: Title
+        widget: string
+        required: true
+        hint: Full project name, shown at the top of the project page.
+      - name: short_title
+        label: Short title
+        widget: string
+        required: true
+        hint: A shorter name for cards and menus.
+      - name: summary
+        label: Card text
+        widget: text
+        required: true
+        hint: One or two sentences shown on the project card.
+      - name: description
+        label: Search description
+        widget: text
+        required: true
+        hint: One sentence for search results and link previews. About 150 characters.
+      - name: category
+        label: Type of project
+        widget: relation
+        collection: site
+        file: categories
+        value_field: 'project_categories.*.key'
+        search_fields: ['project_categories.*.label']
+        display_fields: ['project_categories.*.label']
+        required: true
+        hint: Choose from the Categories screen. To add a type, add it there first. Do not rename a key that projects use.
+      - name: date
+        label: Date
+        widget: string
+        required: true
+        pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Write the year and month like 2026-03']
+        hint: 'Year and month, written like 2026-03.'
+      - name: when
+        label: When (in words)
+        widget: string
+        required: false
+        hint: 'How the date is shown, for example "March to June 2026".'
+      - name: role
+        label: My role
+        widget: string
+        required: false
+        hint: What you did, for example "Back-end developer".
+      - name: team
+        label: Team
+        widget: string
+        required: false
+        hint: 'For example "Team of four" or "Solo project".'
+      - name: course
+        label: Course or unit
+        widget: string
+        required: false
+        hint: The course this was made for, if any.
+      - name: card_image
+        label: Card image
+        widget: image
+        required: true
+        hint: The picture on the project card. Upload a file or pick one already uploaded.
+      - name: card_alt
+        label: Card image description
+        widget: string
+        required: true
+        hint: Describe the picture in a short sentence, for people who cannot see it.
+      - name: card_is_screenshot
+        label: Card image is a screenshot
+        widget: boolean
+        default: false
+        required: false
+        hint: Turn on if the card image is a screenshot of the project.
+      - name: tech
+        label: Tools and technologies
+        label_singular: tool
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{label}}'
+        hint: One row for each tool used.
+        fields:
+          - name: id
+            label: Technology
+            widget: relation
+            collection: site
+            file: technologies
+            value_field: 'technologies.*.id'
+            search_fields: ['technologies.*.label']
+            display_fields: ['technologies.*.label']
+            required: true
+            hint: Choose from the Technologies screen. To add a new one, add it there first.
+          - name: card
+            label: Show the logo on the project card
+            widget: boolean
+            default: true
+            required: false
+          - name: label
+            label: Name shown
+            widget: string
+            required: true
+            hint: 'For example "Java" or "MySQL".'
+      - name: links
+        label: Links
+        label_singular: link
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{label}}'
+        hint: Buttons on the project page, such as the code on GitHub.
+        fields:
+          - name: label
+            label: Button text
+            widget: string
+            required: true
+          - name: url
+            label: Web address
+            widget: string
+            required: true
+            pattern: ['^https?://', 'Start with https://']
+          - name: icon
+            label: Icon name
+            widget: string
+            required: false
+            hint: 'The icon name the site uses, for example github. Leave it empty if you are not sure.'
+      - name: screenshot
+        label: Screenshot
+        widget: image
+        required: false
+        hint: A larger picture shown on the project page.
+      - name: screenshot_caption
+        label: Screenshot caption
+        widget: string
+        required: false
+      - name: external_url
+        label: External link (only if there is no project page)
+        widget: string
+        required: false
+        pattern: ['^https?://', 'Start with https://']
+        hint: If you fill this in, the card opens this address and no project page is made. Leave empty for a normal project page.
+
+      - name: problem
+        label: The problem
+        widget: markdown
+        required: false
+        hint: What was wrong or missing. Write for a reader who does not know the project.
+      - name: solution
+        label: The solution
+        widget: markdown
+        required: false
+        hint: What you built to fix it, in plain words.
+      - name: approach
+        label: How I approached it
+        widget: markdown
+        required: false
+        hint: The steps you took and why.
+      - name: flow_title
+        label: Flow heading
+        widget: string
+        required: false
+        hint: 'Heading for the step-by-step part, for example "How a ticket moves".'
+      - name: flow
+        label: Flow steps
+        label_singular: step
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{title}}'
+        hint: The steps of how the system works, in order.
+        fields:
+          - name: title
+            label: Step title
+            widget: string
+            required: true
+          - name: who
+            label: Who does it
+            widget: string
+            required: false
+            hint: 'For example "Student" or "System".'
+          - name: text
+            label: What happens
+            widget: text
+            required: true
+      - name: diagram
+        label: Diagram
+        widget: image
+        required: false
+        hint: A picture of the design, for example how the parts connect.
+      - name: diagram_caption
+        label: Diagram caption
+        widget: string
+        required: false
+      - name: choices
+        label: Design choices
+        label_singular: choice
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{problem}}'
+        hint: Decisions you made and why.
+        fields:
+          - name: problem
+            label: The problem
+            widget: text
+            required: true
+          - name: choice
+            label: What I chose
+            widget: text
+            required: true
+          - name: where_label
+            label: Where to see it (link text)
+            widget: string
+            required: false
+          - name: where_url
+            label: Where to see it (web address)
+            widget: string
+            required: false
+            hint: 'A link to the code or the page, starting with https://.'
+      - name: outcome
+        label: Outcome
+        widget: markdown
+        required: false
+        hint: What happened in the end. Only write what is true.
+      - name: limitations
+        label: Limitations
+        label_singular: limitation
+        widget: list
+        required: false
+        hint: Things the project does not do yet or does badly. One per row.
+        field: { name: item, label: Limitation, widget: string }
+      - name: next_steps
+        label: Next steps
+        label_singular: step
+        widget: list
+        required: false
+        hint: What you would do next. One per row.
+        field: { name: item, label: Next step, widget: string }
+      - name: hidden_sections
+        label: Sections to hide on this page
+        widget: select
+        multiple: true
+        required: false
+        hint: Tick a section to hide it without deleting its text.
+        options:
+          - { label: The problem, value: problem }
+          - { label: The solution, value: solution }
+          - { label: "Approach (steps, diagram and design choices)", value: approach }
+          - { label: Outcome, value: outcome }
+          - { label: Limitations, value: limitations }
+          - { label: Next steps, value: next_steps }
+          - { label: Roles, value: roles }
+      - name: lead
+        label: Opening paragraph
+        widget: text
+        required: false
+        hint: "Shown under the title. Leave empty to use the search description."
+      - name: screenshot_alt
+        label: Screenshot description
+        widget: string
+        required: false
+        hint: "Read out for people who cannot see the picture. Leave empty to use the caption."
+      - name: diagram_alt
+        label: Diagram description
+        widget: string
+        required: false
+        hint: "Leave empty to use the caption."
+      - name: og_image
+        label: Share image
+        widget: image
+        required: false
+        hint: "The picture shown when the page is shared."
+      - name: order
+        label: Position in the project list
+        widget: number
+        required: false
+        hint: "Lower numbers come first. Leave empty to put it after the others, newest first."
+      - name: roles_title
+        label: Roles heading
+        widget: string
+        required: false
+        hint: 'Heading for the team roles part, for example "Who did what".'
+      - name: roles
+        label: Roles
+        widget: markdown
+        required: false
+        hint: Who did what in the team.
+
+  # ------------------------------------------------------------------- Posts
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    description: Each post becomes a page at /blog/name/.
+    icon: article
+    folder: /src/content/posts
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    identifier_field: title
+    slug:
+      template: '{{slug}}'
+      editable: [create]
+      hint: The last part of the web address. Lowercase letters, numbers and hyphens only.
+      pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, numbers and hyphens only']
+    summary: '{{title}} ({{date}})'
+    preview_path: /blog/{{slug}}/
+    sortable_fields: [title, date, category]
+    fields:
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: true
+        required: true
+        hint: 'On: the post is hidden from the site. Turn it off when it is ready to publish.'
+      - name: title
+        label: Title
+        widget: string
+        required: true
+      - name: summary
+        label: Summary
+        widget: text
+        required: true
+        hint: One or two sentences shown in the blog list.
+      - name: description
+        label: Search description
+        widget: text
+        required: true
+        hint: One sentence for search results and link previews. About 150 characters.
+      - name: date
+        label: Date
+        widget: datetime
+        type: date
+        default: '{{now}}'
+        required: true
+        hint: The day the post is published.
+      - name: category
+        label: Topic
+        widget: relation
+        collection: site
+        file: categories
+        value_field: 'post_categories.*.key'
+        search_fields: ['post_categories.*.label']
+        display_fields: ['post_categories.*.label']
+        required: true
+        hint: Choose from the Categories screen. Do not rename a key that posts use.
+      - name: cover
+        label: Cover image
+        widget: image
+        required: true
+        hint: The picture at the top of the post and on the blog list.
+      - name: cover_alt
+        label: Cover image description
+        widget: string
+        required: true
+        hint: Describe the picture in a short sentence, for people who cannot see it.
+      - name: linkedin_url
+        label: LinkedIn post (optional)
+        widget: string
+        required: false
+        pattern: ['^https://', 'Start with https://']
+        hint: The address of the LinkedIn post about this article, if there is one.
+      - name: page_title
+        label: Short title for the browser tab
+        widget: string
+        required: false
+        hint: "Leave empty to use the title."
+      - name: og_image
+        label: Share image
+        widget: image
+        required: false
+        hint: "Leave empty to use the cover."
+      - name: order
+        label: Position
+        widget: number
+        required: false
+        hint: "Leave empty to sort by date."
+      - name: body
+        label: Post text
+        widget: markdown
+        required: true
+        hint: 'Use the Image button for charts. Add a caption there. Finish with a heading called References.'
+        modes: [rich_text, raw]
+
+  # ------------------------------------------------------------ Certificates
+  - name: certificates
+    label: Certificates
+    label_singular: Certificate
+    description: Each certificate becomes a page at /certificates/name/.
+    icon: workspace_premium
+    folder: /src/content/certificates
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    identifier_field: title
+    slug:
+      template: '{{slug}}'
+      editable: [create]
+      pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, numbers and hyphens only']
+    summary: '{{title}} ({{issuer}})'
+    preview_path: /certificates/{{slug}}/
+    sortable_fields: [title, date, issuer]
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        required: true
+      - name: issuer
+        label: Issued by
+        widget: string
+        required: true
+      - name: date
+        label: Date
+        widget: string
+        required: true
+        pattern: ['^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$', 'Write 2026-02 or 2026-02-15']
+        hint: 'Year and month like 2026-02, or a full date like 2026-02-15.'
+      - name: category
+        label: Type
+        widget: relation
+        collection: site
+        file: categories
+        value_field: 'certificate_categories.*.key'
+        search_fields: ['certificate_categories.*.label']
+        display_fields: ['certificate_categories.*.label']
+        required: true
+        hint: Choose from the Categories screen. Do not rename a key that certificates use.
+      - name: image
+        label: Picture of the certificate
+        widget: image
+        required: true
+      - name: file
+        label: Certificate file (PDF or image)
+        widget: file
+        required: true
+        hint: The file people can download.
+      - name: verify_url
+        label: Verify link (optional)
+        widget: string
+        required: false
+        pattern: ['^https?://', 'Start with https://']
+        hint: A web address where the issuer confirms the certificate.
+      - name: summary
+        label: Summary
+        widget: text
+        required: true
+        hint: One or two sentences about what the certificate covers.
+      - name: icon
+        label: Icon on the card
+        widget: string
+        required: false
+        hint: "Name from https://ionic.io/ionicons , for example hardware-chip-outline, code-slash-outline, server-outline. Leave empty for the default."
+      - name: image_alt
+        label: Picture description
+        widget: string
+        required: false
+        hint: "Leave empty to use the standard sentence from Page headings and labels."
+      - name: og_image
+        label: Share image
+        widget: image
+        required: false
+        hint: "Leave empty to use the certificate picture."
+      - name: order
+        label: Position
+        widget: number
+        required: false
+        hint: "Leave empty to sort by date."
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: false
+        required: false
+        hint: 'On: the certificate is hidden from the site.'
+
+# ------------------------------------------------------------ Single files
+
+output:
+  json:
+    indent_style: space
+    indent_size: 2

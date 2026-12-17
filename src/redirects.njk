@@ -1,0 +1,9 @@
+---
+pagination:
+  data: redirects.redirects
+  size: 1
+  alias: r
+permalink: "{{ r.from }}index.html"
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="{{ csp.public }}"><title>{{ labels.redirect.title }}</title><meta name="robots" content="noindex"><link rel="canonical" href="{{ site.url }}{{ r.to }}"><meta http-equiv="refresh" content="0; url={{ r.to }}"></head><body><p>{{ labels.redirect.text }} <a href="{{ r.to }}">{{ labels.redirect.link_label }}</a>.</p></body></html>
