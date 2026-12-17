@@ -112,6 +112,7 @@ collections:
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
               - name: value
                 label: Text shown
                 widget: string
@@ -149,6 +150,7 @@ collections:
                 widget: string
                 required: true
                 hint: 'For a known network use its name in lowercase: whatsapp, call, github, linkedin, youtube, telegram, discord, x, threads, instagram, facebook, tiktok. For a new one use an Ionicons name such as logo-twitch.'
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
               - name: show
                 label: Show on site
                 widget: boolean
@@ -179,6 +181,7 @@ collections:
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
               - name: show
                 label: Show on site
                 widget: boolean
@@ -238,6 +241,7 @@ collections:
             widget: string
             required: false
             hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+            pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
           - name: now
             label: Now text
             widget: text
@@ -261,6 +265,7 @@ collections:
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
               - name: style
                 label: Look
                 widget: select
@@ -289,6 +294,7 @@ collections:
             widget: string
             required: false
             hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+            pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
           - name: services
             label: What I work on
             widget: list
@@ -300,6 +306,7 @@ collections:
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
               - name: title
                 label: Title
                 widget: string
@@ -327,6 +334,7 @@ collections:
             widget: string
             required: false
             hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+            pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
           - name: technologies
             label: Technologies shown
             widget: list
@@ -626,51 +634,61 @@ collections:
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
               - name: solution_icon
                 label: Solution icon
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
               - name: approach_icon
                 label: Approach icon
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
               - name: outcome_icon
                 label: Outcome icon
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
               - name: limitations_icon
                 label: Limitations icon
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
               - name: next_steps_icon
                 label: Next steps icon
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
               - name: roles_icon
                 label: Team roles icon
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
               - name: roles_icon_solo
                 label: Solo roles icon
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
               - name: back_icon
                 label: Back arrow icon
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
               - name: enlarge_icon
                 label: Enlarge icon
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
           - name: certificate_page
             label: Certificate pages
             widget: object
@@ -831,6 +849,7 @@ collections:
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
               - name: style
                 label: Look
                 widget: select
@@ -861,6 +880,7 @@ collections:
             widget: string
             required: false
             hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+            pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
           - name: education
             label: Education
             widget: list
@@ -898,6 +918,7 @@ collections:
             widget: string
             required: false
             hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+            pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
           - name: experience
             label: Experience and leadership
             widget: list
@@ -935,6 +956,7 @@ collections:
             widget: string
             required: false
             hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+            pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
           - name: skills
             label: Skills
             widget: list
@@ -969,6 +991,7 @@ collections:
             widget: string
             required: false
             hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+            pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
           - name: competitions
             label: Competitions
             widget: list
@@ -1002,6 +1025,7 @@ collections:
             widget: string
             required: false
             hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+            pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
           - name: languages
             label: Languages
             widget: list
@@ -1050,6 +1074,7 @@ collections:
                 widget: string
                 required: false
                 hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
             summary: '{{label}}'
             label_singular: category
           - name: post_categories
@@ -1127,9 +1152,9 @@ collections:
                   - ^#[0-9a-fA-F]{6}$
                   - 'Write a colour like #E76F00'
               - name: logo
-                label: Uploaded logo (SVG or PNG)
+                label: Uploaded logo (PNG or WebP)
                 widget: image
-                accept: 'image/svg+xml,image/png'
+                accept: 'image/png,image/webp'
                 required: false
                 hint: Leave empty to use the built-in logo with the same key. Upload a simple one-colour logo on a transparent background. It is coloured with the logo colour.
             summary: '{{label}}'
