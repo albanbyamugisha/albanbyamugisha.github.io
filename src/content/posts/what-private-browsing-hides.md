@@ -6,7 +6,7 @@ date: 2026-12-17
 category: security
 cover: /img/uploads/cover-private.webp
 cover_alt: "A browser window with an open eye inside"
-draft: true
+draft: false
 ---
 
 ## Abstract

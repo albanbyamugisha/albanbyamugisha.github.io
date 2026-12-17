@@ -6,7 +6,7 @@ date: 2026-12-17
 category: security
 cover: /img/uploads/cover-wifi.webp
 cover_alt: "A Wi-Fi symbol made of curved lines"
-draft: true
+draft: false
 ---
 
 ## Abstract

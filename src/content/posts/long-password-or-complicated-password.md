@@ -6,7 +6,7 @@ date: 2026-12-17
 category: security
 cover: /img/uploads/cover-password.webp
 cover_alt: "Four rows of dots, each longer than the last"
-draft: true
+draft: false
 ---
 
 ## Abstract
