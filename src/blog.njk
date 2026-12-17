@@ -1,0 +1,12 @@
+---
+layout: "layouts/base.njk"
+permalink: "/blog/"
+nav: "/blog/"
+list_script: true
+pageTitle: "Blog | Alban Byamugisha"
+pageDescription: "Articles by Alban Byamugisha on software engineering and education."
+---
+{%- set shown = collections.posts -%}
+{%- set filters = shown | categoryFilters(labels.posts) -%}
+{%- set pick = false -%}
+<article class="blog active"><header><h2 class="h2 article-title">Blog</h2></header>{% include "partials/tools.njk" %}<p class="count" role="status" data-count="post"></p><ul class="cards three" data-list>{% for p in shown %}{% set d = p.data %}<li class="blog-post-item" data-cat="{{ d.category }}" data-d="{{ d.date | dateKey }}" data-n="{{ d.title }}"><a href="{{ p.url }}">{% if d.cover %}<figure class="blog-banner-box"><img src="{{ d.cover }}" alt="{{ d.cover_alt }}" loading="lazy"></figure>{% endif %}<div class="blog-content"><div class="blog-meta"><time datetime="{{ d.date | isoDate }}">{{ d.date | longDate }}</time></div><h3 class="h4 blog-item-title">{{ d.title }}</h3><p class="blog-text">{{ d.summary }}</p></div></a></li>{% endfor %}</ul></article>

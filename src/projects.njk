@@ -1,0 +1,13 @@
+---
+layout: "layouts/base.njk"
+permalink: "/projects/"
+nav: "/projects/"
+list_script: true
+pageTitle: "Projects | Alban Byamugisha"
+pageDescription: "Desktop, full-stack and front-end projects by Alban Byamugisha."
+---
+{%- from "partials/macros.njk" import logo, icon with context -%}
+{%- set shown = collections.projects -%}
+{%- set filters = shown | categoryFilters(labels.projects) -%}
+{%- set pick = {label: "Technology", options: shown | techOptions(techs)} -%}
+<article class="portfolio active"><header><h2 class="h2 article-title">Projects</h2></header>{% include "partials/tools.njk" %}<p class="count" role="status" data-count="project"></p><ul class="cards three" data-list>{% for p in shown %}{% set d = p.data %}<li data-cat="{{ d.category }}" data-t="{{ d.tech | withCard | ids | join(' ') }}" data-d="{{ d.date | dateKey }}" data-n="{{ d.short_title }}"><a class="pc" href="{{ d.external_url or p.url }}"><div class="frame{% if not d.card_is_screenshot %} photo{% endif %}"><img src="{{ d.card_image }}" alt="{{ d.card_alt }}" loading="lazy"></div><div class="body"><div class="row"><span class="tag">{{ icon(labels.projects[d.category].icon) }} {{ labels.projects[d.category].tag }}</span><span>{{ d.date | monthYear }}</span></div><h3 class="h4">{{ d.short_title }}</h3><p>{{ d.summary }}</p><div class="logos">{% for t in d.tech | withCard %}{{ logo(t.id, t.label) }}{% endfor %}</div></div></a></li>{% endfor %}</ul></article>
