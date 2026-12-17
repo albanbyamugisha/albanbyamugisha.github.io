@@ -1,6 +1,6 @@
 # Editing the site
 
-You can edit projects, blog posts, certificates, your profile and your resume in a browser. No code is needed.
+Every visible part of the site can be edited in a browser: words, links, images, labels, menus, headings and icons. No code is needed.
 
 The editor is Sveltia CMS. It saves your work as small commits on the `main` branch. `main` is the development copy. The live site is the `prod` branch, so nothing you save here goes live until you publish it (see "How a change reaches the live site").
 
@@ -37,6 +37,54 @@ Keep the token safe:
 - If it may have leaked, delete it at once in GitHub under Developer settings, Personal access tokens. Then check the repository's recent commits for changes you did not make, and make a new token.
 
 To lower the risk, no page on this site runs a script from another site. The editor script and the page scripts are served from this site only, and every page carries a Content-Security-Policy.
+
+## Where each part is edited
+
+Open the editor and use these screens. The first group is under **Site settings and pages**.
+
+| What you see on the site | Where to edit it |
+|---|---|
+| Name, title, photo, site address, share image, browser icon | Site settings |
+| Sidebar contacts, social links, CV file | Site settings |
+| Menu items and their icons | Site settings |
+| Home page text, buttons, services, technologies, search description | Home page |
+| Page titles and search descriptions of the Projects, Certificates and Blog pages | Page headings and labels |
+| Filter and sort words, "All", counts, back and next links | Page headings and labels |
+| Section headings and table headings on project pages | Page headings and labels |
+| Labels on certificate pages, copy messages | Page headings and labels |
+| Enlarged picture and screen-reader labels | Page headings and labels |
+| "Page not found" and forwarding page text | Page headings and labels |
+| Resume headings, rows and buttons | Resume |
+| Names of project, post and certificate types | Categories |
+| Technology names, colours and uploaded logos | Technologies |
+| Old addresses that forward to new ones | Redirects |
+| One project, post or certificate | Projects, Blog posts, Certificates |
+
+Rules that apply to every list:
+
+- Every list can have items added, removed and reordered.
+- Where there is a **Show on site** switch, turn it off to hide the item without deleting it.
+- Every main section on the Home, Resume and project pages has a show or hide switch. A project page also has "Sections to hide on this page".
+- An empty optional field leaves no empty heading or box.
+- Categories and technologies have a **key**. Projects, posts and certificates store that key. Do not rename a key that is in use: items with the old key would lose their category and the build stops. Add a new one and move the items instead.
+- Icons: type the name of an icon from <https://ionic.io/ionicons>, for example `mail-outline`. A wrong name shows a plain circle and a warning in the build log.
+- Technology logos: use the built-in one with the same key, or upload an SVG or PNG. An uploaded SVG is shown as a picture and its code is never put in the page.
+- Text written in the editor cannot add scripts, frames, forms or event handlers. They are removed when the site is built. Pictures with captions and tables still work.
+
+## What is not edited in the editor
+
+These stay in the files, because a wrong change could break or weaken the site: the layouts in `src/_includes/`, the styles in `src/css/`, the page scripts in `src/js/`, the Content-Security-Policy (`src/_data/csp.json`), the publishing workflows in `.github/`, and the package files. Ask for help or change them with a normal pull request.
+
+## Checks before publishing
+
+`npm test` runs these checks. The same checks run on every pull request and push.
+
+- No template holds fixed visible text.
+- Every content file has the required fields, a known category and technology, an existing image and an address that nobody else uses.
+- The editor settings (`src/admin/config.yml`) match the data files in both directions and follow the official Sveltia CMS schema.
+- An edit test in a temporary copy changes a value on every screen, adds and removes list items, hides sections, rebuilds and checks the pages.
+
+`npm run build` stops with a message that names the file and the field if a required field is empty, an address is used twice, a link or image is missing, or a category or technology is unknown.
 
 ## Add a project
 
@@ -110,6 +158,10 @@ Sources:
 - https://github.com/sveltia/sveltia-cms-auth (Worker and GitHub App)
 - https://sveltiacms.app/docs/workflows/simple (saves go to the branch)
 - https://sveltiacms.app/docs/security (security advice)
+
+## Install settings
+
+Packages are installed with exact versions from `package-lock.json`, and install scripts are not run. Use `npm ci --ignore-scripts`. The workflows do the same. There is no `.npmrc` file in the repository. To add a package, use `npm install --save-exact --ignore-scripts <name>`.
 
 ## Update the editor
 
