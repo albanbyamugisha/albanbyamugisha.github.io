@@ -1,68 +1,83 @@
-# albanbyamugisha.github.io
+# Alban Byamugisha's portfolio
 
-Portfolio of Alban Byamugisha, software engineering student at Mbarara University of Science and Technology.
+[![Check site](https://github.com/albanbyamugisha/albanbyamugisha.github.io/actions/workflows/check.yml/badge.svg)](https://github.com/albanbyamugisha/albanbyamugisha.github.io/actions/workflows/check.yml)
+[![Deploy site](https://github.com/albanbyamugisha/albanbyamugisha.github.io/actions/workflows/deploy.yml/badge.svg?branch=prod)](https://github.com/albanbyamugisha/albanbyamugisha.github.io/actions/workflows/deploy.yml)
 
-The site is built with [Eleventy](https://www.11ty.dev/) 3 and Nunjucks. Pages come from content files in `src/content/` and data files in `src/_data/`. The built site goes to `_site/`.
+The source of my personal website, where I share my projects, resume, certificates and articles. I am a software engineering student at Mbarara University of Science and Technology in Uganda.
 
-## Run it
+**Live site:** [albanbyamugisha.github.io](https://albanbyamugisha.github.io/)
 
-Use the Node version in `.node-version`.
+![Home page of the portfolio](docs/screenshot.webp)
 
+## What it does
+
+- Presents each project as a short report: the problem, the solution, how it was built, the outcome and its limitations
+- Filters and sorts projects, certificates and articles
+- Works on phones and computers, in light and dark mode
+- Lets me edit the content in a browser, without changing code
+- Checks every change before it can be published
+
+## Built with
+
+| Part | Tool |
+|---|---|
+| Site generator | [Eleventy](https://www.11ty.dev/) with Nunjucks templates |
+| Content editor | [Sveltia CMS](https://github.com/sveltia/sveltia-cms) |
+| Icons | [Ionicons](https://ionic.io/ionicons), built into the pages |
+| Hosting and publishing | GitHub Pages and GitHub Actions |
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org/) 24 and Git.
+
+```bash
+git clone https://github.com/albanbyamugisha/albanbyamugisha.github.io.git
+cd albanbyamugisha.github.io
+npm ci --ignore-scripts
+npm start
 ```
-npm ci            # install the exact versions in package-lock.json
-npm run build     # build the site into _site/
-npm start         # build, serve at http://localhost:8080 and rebuild on every change
-```
 
-To look at drafts, build with `SHOW_DRAFTS=1 npm run build`. In a normal build, pages marked `draft: true` are left out of pages, lists and the sitemap.
+Then open <http://localhost:8080>.
 
-## Branches
+| Command | What it does |
+|---|---|
+| `npm start` | Runs the site and reloads it when a file changes |
+| `npm test` | Checks the content and templates |
+| `npm run build` | Builds the finished site into `_site/` |
 
-- `main` is for development. Changes go here first.
-- `prod` is the live site. When `prod` changes, GitHub Actions runs `npm ci` and `npm run build`, then publishes `_site/` through GitHub Pages.
+To see draft articles as well, put `SHOW_DRAFTS=1` before a command, for example `SHOW_DRAFTS=1 npm start`.
 
 ## Where things are
 
-| Folder or file | What it holds |
-|---|---|
-| `src/content/projects/` | One file for each project card. |
-| `src/content/posts/` | One file for each blog post. |
-| `src/content/certificates/` | One file for each certificate. |
-| `src/_data/profile.json`, `resume.json` | Name, contacts, about text, and the Resume page. |
-| `src/_data/techs.json` | Names and brand colours for the technology logos. |
-| `src/_includes/` | Layouts and partials. |
-| `src/*.njk` | The home, resume, list, 404, sitemap and redirect pages. |
-| `src/css/`, `src/js/` | Styles and page scripts. |
-| `src/img/`, `src/img/uploads/` | Images. Uploads from the editor go in `uploads/`. |
-| `src/admin/` | The editor page and its settings. See `docs/editing.md`. |
+```text
+src/
+  _data/       site settings, home page, resume and labels
+  _includes/   layouts and shared parts of the pages
+  admin/       the content editor
+  content/     projects, articles and certificates
+  css/  js/    styles and scripts
+  img/         images
+docs/          editing guide and image credits
+.github/       checks and publishing
+```
 
-No page loads a script from another site. Icons are drawn from the `ionicons` package at build time, and the editor script is copied from `@sveltia/cms`.
+## Edit the content
 
-## Add a project
+Projects, articles and the rest of the content can be changed in the editor at `/admin/` or directly in the files under `src/`. The steps are in the [editing guide](docs/editing.md).
 
-1. Copy an existing file in `src/content/projects/` and rename it. The file name becomes the address, for example `my-app.md` gives `/projects/my-app/`.
-2. Change the front matter: `title`, `short_title`, `summary`, `category` (`desktop`, `fullstack` or `frontend`), `date` (like `"2026-10"`), `card_image`, `tech` and the other fields. Leave out any section you do not need.
-3. If the card should only link to another site, set `external_url`. No page is built then.
-4. Set `draft: true` until it is ready.
-5. Put images in `src/img/uploads/` and refer to them as `/img/uploads/name.webp`.
-6. Run `npm run build` and check the page.
+## Publish a change
 
-New logos: add the id (the logo file name in `src/logos/`), its label and brand colour to `src/_data/techs.json`.
+1. Changes go to the `main` branch first, where they are checked.
+2. A pull request from `main` to `prod` shows what will change.
+3. Merging it publishes the live site.
 
-## Add a blog post
-
-1. Add a file to `src/content/posts/`, for example `my-post.md`.
-2. Front matter: `title`, `summary`, `description`, `date`, `category` (`education`, `engineering`, `security` or `everyday`), `cover`, `cover_alt`, `draft`. Add `linkedin_url` if the post is also on LinkedIn.
-3. Write the text in Markdown below the front matter. Figures can be written as `<figure><img ...><figcaption>...</figcaption></figure>`. End with a `## References` list.
-
-## Add a certificate
-
-Add a file to `src/content/certificates/` with `title`, `issuer`, `date`, `category` (`courses`, `competitions` or `recognition`), `image`, `file`, `verify_url` and `summary`. A certificate with no `file` gets a card but no page.
-
-## Redirects and sitemap
-
-Old addresses that now forward are listed in `src/_data/redirects.json`. `sitemap.xml` is built from the pages that exist.
+If a check or the build fails, nothing is published and the live site stays as it is.
 
 ## Credits
 
-The layout is based on the vCard template by codewithsadee (notice in `src/css/template.css`). Photo sources are in `docs/image-credits.md`.
+- The design started from the [vCard template](https://github.com/codewithsadee/vcard-personal-portfolio) by codewithsadee, used under the MIT License. Its notice is kept in `src/css/template.css`.
+- Photo sources are listed in [docs/image-credits.md](docs/image-credits.md).
+
+## Contact
+
+Email [albanbyamugisha@gmail.com](mailto:albanbyamugisha@gmail.com) or find me on [LinkedIn](https://www.linkedin.com/in/albanbyamugisha/).
