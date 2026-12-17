@@ -261,3 +261,4 @@ article.active{animation:none}
 @media(max-width:679px){.credit>div{grid-template-columns:1fr}.choices thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.choices tr{display:block;border-bottom:1px solid var(--jet);padding:12px 0}.choices td,.choices td:last-child{display:block;width:auto;border:0;padding:3px 0}.choices td::before{content:attr(data-h);display:block;font-size:var(--fs-7);color:var(--light-gray-70)}}
 /* Research-style project page */
 .detail .sub{margin:28px 0 16px}.detail .sub+.timeline{margin-bottom:24px}.plain{list-style:disc;padding-left:20px}.plain li{display:list-item;margin-bottom:8px}.plain li::marker{color:var(--light-gray-70)}
+.prose h3:not(:first-child){margin-top:28px}
