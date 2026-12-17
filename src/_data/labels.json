@@ -1,0 +1,39 @@
+{
+  "projects": {
+    "desktop": {
+      "filter": "Desktop apps",
+      "tag": "Desktop app",
+      "icon": "desktop-outline"
+    },
+    "fullstack": {
+      "filter": "Full-stack web apps",
+      "tag": "Full-stack web",
+      "icon": "server-outline"
+    },
+    "frontend": {
+      "filter": "Front-end web",
+      "tag": "Front-end web",
+      "icon": "code-slash-outline"
+    }
+  },
+  "posts": {
+    "education": "AI in education",
+    "engineering": "Software engineering",
+    "security": "Security",
+    "everyday": "Everyday life"
+  },
+  "certificates": {
+    "courses": {
+      "filter": "Courses",
+      "type": "Course"
+    },
+    "competitions": {
+      "filter": "Competitions",
+      "type": "Competition"
+    },
+    "recognition": {
+      "filter": "Recognition",
+      "type": "Recognition"
+    }
+  }
+}
