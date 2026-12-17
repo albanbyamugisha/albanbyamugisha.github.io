@@ -1,0 +1,124 @@
+{
+  "technologies": [
+    {
+      "id": "apachenetbeanside",
+      "label": "NetBeans",
+      "brand": "#1B6AC6",
+      "logo": ""
+    },
+    {
+      "id": "css",
+      "label": "CSS",
+      "brand": "#663399",
+      "logo": ""
+    },
+    {
+      "id": "django",
+      "label": "Django",
+      "brand": "#2E7D5B",
+      "logo": ""
+    },
+    {
+      "id": "express",
+      "label": "Express",
+      "brand": "#7a8a83",
+      "logo": ""
+    },
+    {
+      "id": "git",
+      "label": "Git",
+      "brand": "#F05032",
+      "logo": ""
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "brand": "#8a93a0",
+      "logo": ""
+    },
+    {
+      "id": "html5",
+      "label": "HTML",
+      "brand": "#E34F26",
+      "logo": ""
+    },
+    {
+      "id": "java",
+      "label": "Java",
+      "brand": "#E76F00",
+      "logo": ""
+    },
+    {
+      "id": "javascript",
+      "label": "JavaScript",
+      "brand": "#D9B500",
+      "logo": ""
+    },
+    {
+      "id": "leaflet",
+      "label": "Leaflet",
+      "brand": "#4C9E1E",
+      "logo": ""
+    },
+    {
+      "id": "mariadb",
+      "label": "MariaDB",
+      "brand": "#3E7DA8",
+      "logo": ""
+    },
+    {
+      "id": "mysql",
+      "label": "MySQL",
+      "brand": "#4479A1",
+      "logo": ""
+    },
+    {
+      "id": "nodedotjs",
+      "label": "Node.js",
+      "brand": "#5FA04E",
+      "logo": ""
+    },
+    {
+      "id": "openstreetmap",
+      "label": "OpenStreetMap",
+      "brand": "#5FA04E",
+      "logo": ""
+    },
+    {
+      "id": "postgresql",
+      "label": "PostgreSQL",
+      "brand": "#4169E1",
+      "logo": ""
+    },
+    {
+      "id": "postman",
+      "label": "Postman",
+      "brand": "#FF6C37",
+      "logo": ""
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "brand": "#3776AB",
+      "logo": ""
+    },
+    {
+      "id": "react",
+      "label": "React",
+      "brand": "#2F9FC0",
+      "logo": ""
+    },
+    {
+      "id": "sqlite",
+      "label": "SQLite",
+      "brand": "#2A8FC7",
+      "logo": ""
+    },
+    {
+      "id": "typescript",
+      "label": "TypeScript",
+      "brand": "#3178C6",
+      "logo": ""
+    }
+  ]
+}
