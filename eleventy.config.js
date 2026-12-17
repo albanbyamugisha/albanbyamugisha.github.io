@@ -72,7 +72,15 @@ function makeSanitizer() {
   };
 }
 
+const escAttr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const notAllowed = () => {
+  throw new Error("Only plain settings between --- lines are allowed at the top of a content file.");
+};
+
 export default function (eleventyConfig) {
+  // Settings at the top of a file are data only. Code in them is refused.
+  eleventyConfig.setFrontMatterParsingOptions({ engines: { js: notAllowed, javascript: notAllowed, node: notAllowed } });
+
   // Static files are copied as they are.
   eleventyConfig.addPassthroughCopy({
     "src/css": "css",
@@ -93,7 +101,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addPreprocessor("drafts", "*", () => {});
 
   // Icons: {% ionicon "name" %} puts the SVG in the page. No icon script is loaded.
-  eleventyConfig.addShortcode("ionicon", (name, cls, hidden = true) => {
+  eleventyConfig.addShortcode("ionicon", (wanted, cls, hidden = true) => {
+    let name = String(wanted ?? "");
+    if (!/^[a-z0-9-]+$/.test(name)) {
+      console.warn("[icons] " + JSON.stringify(name) + " is not a valid icon name. Showing a plain icon instead.");
+      name = "ellipse-outline";
+    }
     if (!iconCache.has(name)) {
       let svg;
       try {
@@ -105,7 +118,7 @@ export default function (eleventyConfig) {
       }
       iconCache.set(name, svg.replace(/<title>.*?<\/title>/, "").trim());
     }
-    return "<ion-icon" + (cls ? ' class="' + cls + '"' : "") + ' name="' + name + '"' + (hidden ? ' aria-hidden="true"' : "") + ">" + iconCache.get(name) + "</ion-icon>";
+    return "<ion-icon" + (cls ? ' class="' + escAttr(cls) + '"' : "") + ' name="' + name + '"' + (hidden ? ' aria-hidden="true"' : "") + ">" + iconCache.get(name) + "</ion-icon>";
   });
 
   // Markdown: reuse the library Eleventy already builds.
@@ -210,7 +223,8 @@ export default function (eleventyConfig) {
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
     templateFormats: ["md", "njk", "html"],
-    markdownTemplateEngine: "njk",
+    // Articles and project text are never run as template code.
+    markdownTemplateEngine: false,
     htmlTemplateEngine: "njk",
   };
 }
