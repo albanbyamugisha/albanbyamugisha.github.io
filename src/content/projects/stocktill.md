@@ -75,7 +75,7 @@ choices:
 outcome: |-
     The system covers sales, refunds, stock, purchasing, shifts, reports and user accounts with three roles: administrator, manager and cashier.
 
-    The 126 tests for the screens were run again in December 2026 and all of them passed. The project also records 476 tests for the server ([project notes](https://github.com/albanbyamugisha/Stocktill-Supermarket-Management-System/blob/main/README.md)). Those need a PostgreSQL database and were not repeated.
+    The 126 tests for the screens were run again in December 2026 and all of them passed. The server has its own tests. They need a PostgreSQL database and were not repeated.
 limitations: 
   - "Only sales work without a connection. Refunds and stock changes need the network."
   - "Sales waiting on a device are lost if its browser data is cleared."
