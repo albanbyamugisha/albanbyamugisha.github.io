@@ -26,7 +26,8 @@ const live = (item) => showDrafts || !item.data.draft;
 const newestFirst = (a, b) => dateKey(b.data.date).localeCompare(dateKey(a.data.date)) || a.fileSlug.localeCompare(b.fileSlug);
 const hasPage = (item) => item.data.permalink !== false;
 
-import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import { dirname } from "node:path";
+import { copyFileSync, mkdirSync, readFileSync, realpathSync } from "node:fs";
 
 const ICON_DIR = new URL("./node_modules/ionicons/dist/svg/", import.meta.url);
 const iconCache = new Map();
@@ -103,8 +104,13 @@ export default function (eleventyConfig) {
   eleventyConfig.on("eleventy.after", ({ directories }) => {
     const { cv_file } = JSON.parse(readFileSync(new URL("./src/_data/settings.json", import.meta.url), "utf8"));
     if (!cv_file) return;
+    // Only a real PDF that sits directly in the documents folder may be published.
+    if (!/^\/documents\/[\w\-. ]+\.pdf$/i.test(cv_file)) throw new Error("The CV file must be a PDF in the documents folder.");
+    const source = realpathSync(new URL("./src" + cv_file, import.meta.url));
+    const folder = realpathSync(new URL("./src/documents/", import.meta.url));
+    if (dirname(source) !== folder || readFileSync(source).subarray(0, 5).toString() !== "%PDF-") throw new Error("The CV file must be a real PDF in the documents folder.");
     mkdirSync(directories.output + "documents", { recursive: true });
-    copyFileSync(new URL("./src" + cv_file, import.meta.url), directories.output + CV_ADDRESS);
+    copyFileSync(source, directories.output + CV_ADDRESS);
   });
 
   // Eleventy skips draft: true in a normal build by itself. Switch that off: the rules above decide.
