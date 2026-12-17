@@ -79,7 +79,7 @@ const notAllowed = () => {
 
 export default function (eleventyConfig) {
   // Settings at the top of a file are data only. Code in them is refused.
-  eleventyConfig.setFrontMatterParsingOptions({ engines: { js: notAllowed, javascript: notAllowed, node: notAllowed } });
+  eleventyConfig.setFrontMatterParsingOptions({ engines: { js: notAllowed, javascript: notAllowed, jsLegacy: notAllowed, node: notAllowed } });
 
   // Static files are copied as they are.
   eleventyConfig.addPassthroughCopy({

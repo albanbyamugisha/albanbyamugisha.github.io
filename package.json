@@ -7,7 +7,7 @@
   "scripts": {
     "clean": "node --input-type=commonjs -e \"require('fs').rmSync('_site',{recursive:true,force:true})\"",
     "build": "npm run clean && node scripts/check-content.mjs && eleventy && node scripts/check-links.mjs _site",
-    "start": "eleventy --serve --port=8080",
+    "start": "node scripts/check-content.mjs && eleventy --serve --port=8080",
     "test": "node scripts/check-text.mjs && node scripts/check-content.mjs && node scripts/check-config.mjs && node scripts/test-edit.mjs"
   },
   "engines": {
