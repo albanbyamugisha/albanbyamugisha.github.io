@@ -283,3 +283,5 @@ article.active{animation:none}
 .detail .prose h2#references~p+p,.detail .prose h2[id^=reference]~p+p{margin-top:8px}
 .blog-banner-box img{width:100%;height:100%;object-fit:cover}
 @media(max-width:679px){.detail .prose h2{font-size:var(--fs-3)}.detail .prose figcaption{padding:10px 14px}.detail .prose figure{border-radius:12px;margin:20px 0}}
+/* Charts stay readable on phones: swipe sideways */
+@media (max-width:600px){.prose figure{overflow-x:auto}.prose figure img{width:660px;max-width:none}.prose figure figcaption{position:sticky;left:0}}
