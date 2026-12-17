@@ -5,8 +5,9 @@
   "type": "module",
   "description": "Portfolio of Alban Byamugisha",
   "scripts": {
-    "build": "eleventy",
-    "start": "eleventy --serve --port=8080"
+    "build": "node scripts/check-content.mjs && eleventy && node scripts/check-links.mjs _site",
+    "start": "eleventy --serve --port=8080",
+    "test": "node scripts/check-text.mjs && node scripts/check-content.mjs && node scripts/check-config.mjs && node scripts/test-edit.mjs"
   },
   "engines": {
     "node": ">=24"
@@ -14,6 +15,8 @@
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",
     "@sveltia/cms": "5.10.0",
-    "ionicons": "5.5.2"
+    "ajv": "8.20.0",
+    "ionicons": "5.5.2",
+    "js-yaml": "4.3.3"
   }
 }
