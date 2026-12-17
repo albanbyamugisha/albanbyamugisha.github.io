@@ -1,0 +1,116 @@
+# Editing the site
+
+You can edit projects, blog posts, certificates, your profile and your resume in a browser. No code is needed.
+
+The editor is Sveltia CMS. It saves your work as small commits on the `main` branch. `main` is the development copy. The live site is the `prod` branch, so nothing you save here goes live until you publish it (see "How a change reaches the live site").
+
+The editor page is `/admin/` on the site. Its settings are in `src/admin/config.yml`.
+
+## Sign in
+
+You sign in with a personal access token. It is a long password that lets the editor save to this one repository.
+
+Make the token once:
+
+1. Sign in to GitHub. Make sure two-factor sign-in is on for your account.
+2. Open Settings, then Developer settings, then Personal access tokens, then Fine-grained tokens.
+3. Click Generate new token.
+4. Name it `site editor`. Set the expiry to 90 days.
+5. Under Repository access, choose Only select repositories and pick `albanbyamugisha.github.io`.
+6. Under Permissions, then Repository permissions, set Contents to Read and write. Leave the rest alone.
+7. Click Generate token and copy it. GitHub shows it once.
+
+Use the token:
+
+1. Open the editor page.
+2. Click Sign In Using Access Token.
+3. Paste the token and confirm.
+
+The browser remembers the token. On a shared computer, sign out when you finish, using the menu at the top right. When the token expires, make a new one the same way.
+
+Never paste the token into a file, a chat or the repository. If it leaks, delete it in GitHub under Developer settings and make a new one.
+
+## Add a project
+
+1. Click Projects, then New Project.
+2. Leave Draft on. Fill in the title, short title, card text, search description, type, date, card image and its description. These are marked required.
+3. Fill in the other parts you have. Empty optional parts are fine.
+4. If the project only links to another site, fill in External link. The card then opens that address and no project page is made.
+5. Check the web address in the Slug panel on the right. It cannot be changed after the first save.
+6. Click Save.
+
+## Add a blog post
+
+1. Click Blog posts, then New Blog post.
+2. Leave Draft on. Fill in the title, summary, search description, date, topic, cover image and its description.
+3. Write the text in the Post text box. Use the Image button to add a chart. Fill in the caption there.
+4. Finish the post with a heading called References and a list of sources.
+5. Click Save.
+
+## Upload an image
+
+- In any image box, click it, then choose Upload or pick a file you already uploaded.
+- Files go to `src/img/uploads/` and are served from `/img/uploads/`.
+- Files over 5 MB are refused. Pictures are turned into WebP and made at most 1600 pixels wide.
+- Always write the image description (alt text). It is read out for people who cannot see the picture.
+
+## Save a draft
+
+Draft is on by default for new projects and posts. While it is on, the item is saved but the site does not show it. Save as often as you like. To publish, turn Draft off, save, and then publish the change (next part).
+
+Note: every save is a commit on `main`. A draft is hidden by the site build, not by the editor. The site must be built to skip drafts. Check this on the preview before you publish.
+
+## How a change reaches the live site
+
+1. You save in the editor. The change is committed to `main`.
+2. Check the result. Run the site from `main` on your computer, or open the build GitHub makes for `main` if there is one.
+3. When you are happy, publish by merging `main` into `prod`. On GitHub, open
+   https://github.com/albanbyamugisha/albanbyamugisha.github.io/compare/prod...main , click Create pull request, then Merge pull request.
+4. GitHub Pages builds the site from `prod`. The change is live after a few minutes.
+
+To undo a published change, revert the merge on GitHub and merge again.
+
+## Work on your computer (optional)
+
+In Chrome, Edge or Brave, open the editor from a local server. Click Work with Local Repository and choose the repository folder. Changes are written to your files. Nothing is saved to GitHub until you commit and push. Run `git pull` first so you start from the latest saved work.
+
+## Sign-in options compared
+
+Checked against the Sveltia CMS documentation for version 5.10.0 (December 2026). Sources are at the end.
+
+| | Access token (chosen) | OAuth with sveltia-cms-auth | Sveltia CMS Additions |
+|---|---|---|---|
+| What it is | You paste a GitHub token | A small Cloudflare Worker plus a GitHub App | A newer Cloudflare Worker with its own accounts, roles and sign-in |
+| Cost | Free | Free (Cloudflare free plan) | Free (Cloudflare free plan) |
+| Accounts to create | None | Cloudflare account, GitHub App | Cloudflare account, GitHub App made by its setup wizard |
+| What Alban does | Make one token (7 steps above) | Deploy the Worker, register a GitHub App, copy its ID and secret into the Worker, install it on the repo, add `base_url` to the config | Click Deploy, set an admin secret, turn on the Worker URL, run the setup wizard, add `auth_type` and `base_url` to the config |
+| Access it grants | Only what the token allows: this repo, Contents read and write | The GitHub App: this repo, Contents and Pull requests read and write | Tokens limited to this repo and to the person's role |
+| Main risks | Token sits in the browser's storage. It can write to every branch, including `prod`. Expires and must be renewed | A Worker and a client secret to keep safe. More parts that can break. The authors say most sites do not need it | An admin secret to keep safe, a Worker that hands out write tokens, more to update. Built for teams |
+| Fits one student editor | Yes | No, more than needed | No, more than needed |
+
+Also in the docs: PKCE sign-in (no server) is not available yet, because GitHub does not support it for browser apps. Netlify sign-in only helps sites hosted on Netlify.
+
+Why the token: one editor, who already owns the repository, needs no server and no extra account. The cost is a token to renew every 90 days.
+
+### Lower the token risk
+
+A token that can write to the repository can also write to `prod`. Protect `prod` on GitHub: Settings, then Rules, then Rulesets, then New branch ruleset. Target `prod`, turn on Require a pull request before merging, and do not add yourself to the bypass list. Then a leaked token cannot change the live site directly. Not tested here. Check that your plan allows it.
+
+Sources:
+- https://sveltiacms.app/docs/backends/github (sign-in methods)
+- https://sveltiacms.app/docs/additions/setup (Additions)
+- https://github.com/sveltia/sveltia-cms-auth (Worker and GitHub App)
+- https://sveltiacms.app/docs/workflows/simple (saves go to the branch)
+- https://sveltiacms.app/docs/security (security advice)
+
+## Update the editor
+
+The editor script is pinned to one version, with a hash, in `src/admin/index.html`. To update:
+
+1. Find the newest version at https://www.npmjs.com/package/@sveltia/cms .
+2. Replace the version in the script address.
+3. Make the new hash: `curl -sL https://unpkg.com/@sveltia/cms@NEW/dist/sveltia-cms.js | openssl dgst -sha384 -binary | openssl base64 -A`
+4. Put `sha384-` and that result in the `integrity` value.
+5. Open the editor page and check that the sign-in screen shows with no errors.
+
+The documentation advises against pinning, because pinned copies miss fixes. If you pin, check for updates every few months.
