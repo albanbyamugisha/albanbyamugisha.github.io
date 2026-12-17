@@ -17,7 +17,18 @@ The source of my personal website, where I share my projects, resume, certificat
 - Lets me edit the content in a browser, without changing code
 - Checks every change before it can be published
 
-## Built with
+## Tech stack
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/icons/html5.svg" width="36" height="36" alt=""><br>HTML</td>
+    <td align="center"><img src="docs/icons/css.svg" width="36" height="36" alt=""><br>CSS</td>
+    <td align="center"><img src="docs/icons/javascript.svg" width="36" height="36" alt=""><br>JavaScript</td>
+    <td align="center"><img src="docs/icons/nodedotjs.svg" width="36" height="36" alt=""><br>Node.js</td>
+    <td align="center"><img src="docs/icons/git.svg" width="36" height="36" alt=""><br>Git</td>
+    <td align="center"><img src="docs/icons/github.svg" width="36" height="36" alt=""><br>GitHub</td>
+  </tr>
+</table>
 
 | Part | Tool |
 |---|---|

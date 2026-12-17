@@ -77,6 +77,7 @@ outcome: |-
 
     The 126 tests for the screens were run again in December 2026 and all of them passed. The server has its own tests. They need a PostgreSQL database and were not repeated.
 limitations: 
+  - "Mobile money payments are not finished."
   - "Only sales work without a connection. Refunds and stock changes need the network."
   - "Sales waiting on a device are lost if its browser data is cleared."
   - "There is no record of it being used in a working shop."
