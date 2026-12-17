@@ -27,6 +27,10 @@
 /* Buttons: the template's form button, sized for links */
 .btn-row{display:flex;flex-wrap:wrap;gap:15px;margin-bottom:30px}
 .btn-row .form-btn{width:auto;margin:0}
+/* Contact page */
+.contact-cards{display:grid;gap:15px}.contact-cards .content-card{display:flex;align-items:center;gap:16px;padding:18px 20px;box-shadow:none}.contact-cards .contact-title{color:var(--light-gray-70);font-size:var(--fs-8);text-transform:uppercase;margin-bottom:2px}.contact-cards .contact-link,.contact-cards .contact-value{color:var(--white-2);font-size:var(--fs-7);overflow-wrap:anywhere}
+@media(min-width:768px){.contact-cards{grid-template-columns:1fr 1fr}}
+.social-chips{display:flex;flex-wrap:wrap;gap:10px}.social-chips .chip{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.social-chips svg,.social-chips ion-icon{width:18px;height:18px;flex:none}
 .form-btn.solid{background:hsl(152,52%,38%);color:#fff}
 .form-btn.solid::before{background:linear-gradient(135deg,hsl(152,69%,24%),var(--deep-green))}
 .form-btn.solid:hover::before{background:linear-gradient(135deg,hsl(152,69%,28%),hsl(152,69%,21%))}
