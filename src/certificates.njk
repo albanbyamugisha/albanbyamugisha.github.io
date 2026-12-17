@@ -1,13 +1,12 @@
 ---
-layout: "layouts/base.njk"
-permalink: "/certificates/"
-nav: "/certificates/"
+layout: layouts/base.njk
+permalink: /certificates/
+nav: /certificates/
 list_script: true
-pageTitle: "Certificates | Alban Byamugisha"
-pageDescription: "Certificates earned by Alban Byamugisha, with links to check them."
 ---
 {%- from "partials/macros.njk" import icon with context -%}
+{%- set L = labels.certificates_page -%}
 {%- set shown = collections.certificates -%}
-{%- set filters = shown | categoryFilters(labels.certificates) -%}
-{%- set pick = {label: "Issuer", options: shown | issuerOptions} -%}
-<article class="certs active"><header><h2 class="h2 article-title">Certificates</h2></header>{% include "partials/tools.njk" %}<p class="count" role="status" data-count="certificate"></p><ul class="cards three" data-list>{% for p in shown %}{% set d = p.data %}<li class="cert content-card" data-cat="{{ d.category }}" data-t="{{ d.issuer | issuerKey }}" data-d="{{ d.date | dateKey }}" data-n="{{ d.title }}"><div class="top"><div class="icon-box">{{ icon(d.icon or "hardware-chip-outline") }}</div><div><h3 class="h4">{{ d.title }}</h3><p class="meta">{{ d.issuer }}{% if d.date %}, {{ d.date | monthYear }}{% endif %}</p></div></div><div class="links">{% if d.verify_url %}<a href="{{ d.verify_url }}">{{ icon("shield-checkmark-outline") }} Verify</a>{% endif %}{% if p.url %}<a href="{{ p.url }}">{{ icon("document-text-outline") }} View certificate</a>{% endif %}</div></li>{% endfor %}</ul></article>
+{%- set filters = shown | categoryFilters(categories.certificate_categories) -%}
+{%- set pick = {label: L.issuer_filter, options: shown | issuerOptions} -%}
+<article class="certs active"><header><h2 class="h2 article-title">{{ L.heading }}</h2></header>{% include "partials/tools.njk" %}<p class="count" role="status" data-count="{{ L.count_one }}" data-plural="{{ L.count_many }}"></p><ul class="cards three" data-list>{% for p in shown %}{% set d = p.data %}<li class="cert content-card" data-cat="{{ d.category }}" data-t="{{ d.issuer | issuerKey }}" data-d="{{ d.date | dateKey }}" data-n="{{ d.title }}"><div class="top"><div class="icon-box">{{ icon(d.icon or "hardware-chip-outline") }}</div><div><h3 class="h4">{{ d.title }}</h3><p class="meta">{{ d.issuer }}{% if d.date %}, {{ d.date | monthYear }}{% endif %}</p></div></div><div class="links">{% if d.verify_url %}<a href="{{ d.verify_url }}">{{ icon("shield-checkmark-outline") }} {{ L.verify }}</a>{% endif %}{% if p.url %}<a href="{{ p.url }}">{{ icon("document-text-outline") }} {{ L.view }}</a>{% endif %}</div></li>{% endfor %}</ul></article>

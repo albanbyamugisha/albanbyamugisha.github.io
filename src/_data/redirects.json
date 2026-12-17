@@ -1,18 +1,20 @@
-[
-  {
-    "from": "/insights/",
-    "to": "/blog/"
-  },
-  {
-    "from": "/insights/engineering-judgement-and-ai/",
-    "to": "/blog/ai-doesnt-replace-engineers/"
-  },
-  {
-    "from": "/insights/bright-students-still-exist-stop-assuming-its-ai/",
-    "to": "/blog/"
-  },
-  {
-    "from": "/privacy/",
-    "to": "/"
-  }
-]
+{
+  "redirects": [
+    {
+      "from": "/insights/",
+      "to": "/blog/"
+    },
+    {
+      "from": "/insights/engineering-judgement-and-ai/",
+      "to": "/blog/ai-doesnt-replace-engineers/"
+    },
+    {
+      "from": "/insights/bright-students-still-exist-stop-assuming-its-ai/",
+      "to": "/blog/"
+    },
+    {
+      "from": "/privacy/",
+      "to": "/"
+    }
+  ]
+}
