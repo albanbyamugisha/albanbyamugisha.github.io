@@ -2,7 +2,7 @@ export default {
   layout: "layouts/project.njk",
   nav: "/projects/",
   eleventyComputed: {
-    permalink: (data) => (data.external_url || data.draft ? false : "/projects/" + data.page.fileSlug + "/"),
+    permalink: (data) => (data.external_url || (data.draft && process.env.SHOW_DRAFTS !== "1") ? false : "/projects/" + data.page.fileSlug + "/"),
     pageTitle: (data) => data.title + " | " + data.profile.name,
     pageDescription: (data) => data.description,
     zoom: (data) => data.screenshot,

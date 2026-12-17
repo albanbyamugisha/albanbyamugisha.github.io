@@ -1,0 +1,38 @@
+{
+  "services": [
+    {
+      "icon": "desktop-outline",
+      "title": "Desktop applications",
+      "text": "Java Swing programs with JDBC, MySQL and role-based access."
+    },
+    {
+      "icon": "code-slash-outline",
+      "title": "Web development",
+      "text": "Interfaces and APIs with JavaScript, Express and Node.js."
+    },
+    {
+      "icon": "server-outline",
+      "title": "Databases",
+      "text": "Relational schemas, transactions and SQL."
+    },
+    {
+      "icon": "hardware-chip-outline",
+      "title": "Applied AI",
+      "text": "Language models, prompt design and the Model Context Protocol."
+    }
+  ],
+  "technologies": [
+    "java",
+    "javascript",
+    "html5",
+    "css",
+    "mysql",
+    "sqlite",
+    "express",
+    "nodedotjs",
+    "leaflet",
+    "git",
+    "github",
+    "postman"
+  ]
+}

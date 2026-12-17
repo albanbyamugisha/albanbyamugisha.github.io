@@ -5,7 +5,7 @@
 <span class="chip tech"><span class="logo" style="--l:url(../logos/{{ id }}.svg);--brand:{{ techs[id].brand }}" aria-hidden="true"></span>{{ label }}</span>
 {%- endmacro %}
 {% macro icon(name) -%}
-<ion-icon name="{{ name }}" aria-hidden="true"></ion-icon>
+{% ionicon name %}
 {%- endmacro %}
 {% macro sectionHead(iconName, title) -%}
 <div class="title-wrapper sec-head"><div class="icon-box">{{ icon(iconName) }}</div><h3 class="h3">{{ title }}</h3></div>

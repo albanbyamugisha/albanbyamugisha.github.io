@@ -18,11 +18,18 @@ function dateKey(value) {
   return p[2] ? p[0] + "-" + pad(p[1]) + "-" + pad(p[2]) : p[0] + "-" + pad(p[1]);
 }
 
-const byOrder = (a, b) => (a.data.order ?? 1e6) - (b.data.order ?? 1e6) || a.fileSlug.localeCompare(b.fileSlug);
-const live = (item) => !item.data.draft;
+// Items with an "order" come first, in that order. New items without one follow, newest first.
+const byOrder = (a, b) => (a.data.order ?? 1e6) - (b.data.order ?? 1e6) || newestFirst(a, b);
+// Drafts stay out of pages, lists and the sitemap unless SHOW_DRAFTS=1 is set.
+const showDrafts = process.env.SHOW_DRAFTS === "1";
+const live = (item) => showDrafts || !item.data.draft;
+const newestFirst = (a, b) => dateKey(b.data.date).localeCompare(dateKey(a.data.date)) || a.fileSlug.localeCompare(b.fileSlug);
 const hasPage = (item) => item.data.permalink !== false;
 
 import { readFileSync } from "node:fs";
+
+const ICON_DIR = new URL("./node_modules/ionicons/dist/svg/", import.meta.url);
+const iconCache = new Map();
 
 const SITE_URL = JSON.parse(readFileSync(new URL("./src/_data/site.json", import.meta.url), "utf8")).url;
 
@@ -30,6 +37,10 @@ export default function (eleventyConfig) {
   // Static files are copied as they are.
   eleventyConfig.addPassthroughCopy({
     "src/css": "css",
+    "src/js": "js",
+    "src/admin": "admin",
+    "node_modules/@sveltia/cms/dist/sveltia-cms.js": "admin/sveltia-cms.js",
+    "node_modules/@sveltia/cms/dist/chunks": "admin/chunks",
     "src/img": "img",
     "src/images": "images",
     "src/logos": "logos",
@@ -37,6 +48,23 @@ export default function (eleventyConfig) {
     "src/credentials": "credentials",
     "src/robots.txt": "robots.txt",
     "src/.nojekyll": ".nojekyll",
+  });
+
+  // Eleventy skips draft: true in a normal build by itself. Switch that off: the rules above decide.
+  eleventyConfig.addPreprocessor("drafts", "*", () => {});
+
+  // Icons: {% ionicon "name" %} puts the SVG in the page. No icon script is loaded.
+  eleventyConfig.addShortcode("ionicon", (name, cls, hidden = true) => {
+    if (!iconCache.has(name)) {
+      let svg;
+      try {
+        svg = readFileSync(new URL(name + ".svg", ICON_DIR), "utf8");
+      } catch {
+        throw new Error('Unknown icon name "' + name + '". Names are listed in node_modules/ionicons/dist/svg/.');
+      }
+      iconCache.set(name, svg.replace(/<title>.*?<\/title>/, "").trim());
+    }
+    return "<ion-icon" + (cls ? ' class="' + cls + '"' : "") + ' name="' + name + '"' + (hidden ? ' aria-hidden="true"' : "") + ">" + iconCache.get(name) + "</ion-icon>";
   });
 
   // Markdown: reuse the library Eleventy already builds.
@@ -88,6 +116,12 @@ export default function (eleventyConfig) {
     return [...map].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([value, label]) => ({ value, label }));
   });
   eleventyConfig.addFilter("sortByUrl", (items) => [...items].sort((a, b) => (a.url < b.url ? -1 : 1)));
+  // Resume rows: "School, Place" style headings from two fields.
+  eleventyConfig.addFilter("headed", (list, main, extra) =>
+    (list || []).map((row) => ({ ...row, head: row[main] + (extra && row[extra] ? ", " + row[extra] : "") }))
+  );
+  // A skill gets a logo when its name matches a technology in techs.json.
+  eleventyConfig.addFilter("techId", (name, techs) => Object.keys(techs).find((id) => techs[id].label === name) || "");
   eleventyConfig.addFilter("withCard", (list) => (list || []).filter((t) => t.card !== false));
   eleventyConfig.addFilter("ids", (list) => (list || []).map((t) => t.id));
 
@@ -99,7 +133,7 @@ export default function (eleventyConfig) {
     api.getFilteredByGlob("src/content/projects/*.md").filter(live).filter(hasPage).sort(byOrder)
   );
   eleventyConfig.addCollection("posts", (api) =>
-    api.getFilteredByGlob("src/content/posts/*.md").filter(live).sort(byOrder)
+    api.getFilteredByGlob("src/content/posts/*.md").filter(live).sort(newestFirst)
   );
   eleventyConfig.addCollection("certificates", (api) =>
     api.getFilteredByGlob("src/content/certificates/*.md").filter(live).sort(byOrder)

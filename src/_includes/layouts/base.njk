@@ -1,4 +1,4 @@
 <!DOCTYPE html><html lang="en">{% include "partials/head.njk" %}<body><main>
 {% include "partials/sidebar.njk" %}
 <div class="main-content">{% include "partials/navbar.njk" %}
-{{ content | safe }}</div></main>{% if zoom %}<dialog aria-label="Enlarged image"><form method="dialog"><button aria-label="Close"><ion-icon name="close-outline" aria-hidden="true"></ion-icon></button></form><img src="{{ zoom }}" alt=""></dialog>{% endif %}<script>{% include "partials/js-base.njk" %}</script><script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>{% if list_script %}<script>{% include "partials/js-list.njk" %}</script>{% endif %}{% if copy_script %}<script>{% include "partials/js-copy.njk" %}</script>{% endif %}</body></html>
+{{ content | safe }}</div></main>{% if zoom %}<dialog aria-label="Enlarged image"><form method="dialog"><button aria-label="Close">{% ionicon "close-outline" %}</button></form><img src="{{ zoom }}" alt=""></dialog>{% endif %}<script src="/js/base.js"></script>{% if list_script %}<script src="/js/list.js"></script>{% endif %}{% if copy_script %}<script src="/js/copy.js"></script>{% endif %}</body></html>

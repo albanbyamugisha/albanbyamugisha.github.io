@@ -1,131 +1,99 @@
 {
   "education": [
     {
-      "title": "Mbarara University of Science and Technology",
-      "when": "2025 to 2029 (expected)",
-      "text": "Bachelor of Science in Software Engineering."
+      "school": "Mbarara University of Science and Technology",
+      "place": "",
+      "period": "2025 to 2029 (expected)",
+      "detail": "Bachelor of Science in Software Engineering."
     },
     {
-      "title": "St. Balikudembe Secondary School, Kisoga",
-      "when": "2023 to 2024",
-      "text": "Uganda Advanced Certificate of Education: Physics, Economics and Mathematics, with ICT and General Paper."
+      "school": "St. Balikudembe Secondary School",
+      "place": "Kisoga",
+      "period": "2023 to 2024",
+      "detail": "Uganda Advanced Certificate of Education: Physics, Economics and Mathematics, with ICT and General Paper."
     },
     {
-      "title": "Mwizi Secondary School",
-      "when": "2018 to 2022",
-      "text": "Uganda Certificate of Education."
+      "school": "Mwizi Secondary School",
+      "place": "",
+      "period": "2018 to 2022",
+      "detail": "Uganda Certificate of Education."
     }
   ],
   "experience": [
     {
-      "title": "ICSC Ambassador, Uganda",
-      "when": "October 2026 to present",
-      "text": "Encourages students to enter the International Computer Science Competition and supports computer science outreach."
+      "role": "ICSC Ambassador",
+      "organisation": "Uganda",
+      "period": "October 2026 to present",
+      "detail": "Encourages students to enter the International Computer Science Competition and supports computer science outreach."
     }
   ],
   "skills": [
     {
       "group": "Programming",
       "items": [
-        {
-          "id": "java",
-          "label": "Java"
-        },
-        {
-          "id": "javascript",
-          "label": "JavaScript"
-        },
-        {
-          "id": "python",
-          "label": "Python"
-        },
-        {
-          "id": "html5",
-          "label": "HTML"
-        },
-        {
-          "id": "css",
-          "label": "CSS"
-        }
+        "Java",
+        "JavaScript",
+        "Python",
+        "HTML",
+        "CSS"
       ]
     },
     {
       "group": "Databases",
       "items": [
-        {
-          "id": "mysql",
-          "label": "MySQL"
-        },
-        {
-          "id": "mariadb",
-          "label": "MariaDB"
-        },
-        {
-          "id": "sqlite",
-          "label": "SQLite"
-        }
+        "MySQL",
+        "MariaDB",
+        "SQLite"
       ]
     },
     {
       "group": "Frameworks and tools",
       "items": [
-        {
-          "id": "express",
-          "label": "Express"
-        },
-        {
-          "id": "nodedotjs",
-          "label": "Node.js"
-        },
-        {
-          "id": "leaflet",
-          "label": "Leaflet"
-        },
-        {
-          "id": "git",
-          "label": "Git"
-        },
-        {
-          "id": "github",
-          "label": "GitHub"
-        },
-        {
-          "id": "postman",
-          "label": "Postman"
-        }
+        "Express",
+        "Node.js",
+        "Leaflet",
+        "Git",
+        "GitHub",
+        "Postman"
       ]
     },
     {
       "group": "Applied AI",
       "items": [
-        {
-          "label": "Language models"
-        },
-        {
-          "label": "Prompt design"
-        },
-        {
-          "label": "Model Context Protocol"
-        }
+        "Language models",
+        "Prompt design",
+        "Model Context Protocol"
       ]
     }
   ],
   "competitions": [
     {
-      "title": "International Computer Science Competition",
+      "name": "International Computer Science Competition",
       "when": "July 2026",
-      "text": "Took part in the qualification round."
+      "detail": "Took part in the qualification round."
     },
     {
-      "title": "StepUp Essay Competition",
+      "name": "StepUp Essay Competition",
       "when": "July 2026",
-      "text": "Took part."
+      "detail": "Took part."
     }
   ],
   "languages": [
-    "English, proficient",
-    "Runyankole and Rukiga, native",
-    "Luganda, proficient",
-    "Kiswahili, basic"
+    {
+      "name": "English",
+      "level": "proficient"
+    },
+    {
+      "name": "Runyankole and Rukiga",
+      "level": "native"
+    },
+    {
+      "name": "Luganda",
+      "level": "proficient"
+    },
+    {
+      "name": "Kiswahili",
+      "level": "basic"
+    }
   ]
 }
