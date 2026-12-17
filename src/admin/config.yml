@@ -1,0 +1,569 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.10.0/schema/sveltia-cms.json
+#
+# Sveltia CMS settings for albanbyamugisha.github.io
+# Edits are saved to the "main" branch (development). The live site is "prod".
+# This file is public. Do not put tokens or passwords in it.
+
+backend:
+  name: github
+  repo: albanbyamugisha/albanbyamugisha.github.io
+  branch: main
+  # Sign-in: access token only. To add a sign-in service later, see docs/editing.md.
+  auth_methods: [token]
+  commit_messages:
+    create: 'Add {{collection}}: {{slug}}'
+    update: 'Update {{collection}}: {{slug}}'
+    delete: 'Delete {{collection}}: {{slug}}'
+    uploadMedia: 'Add file {{path}}'
+    updateMedia: 'Update file details {{path}}'
+    deleteMedia: 'Delete file {{path}}'
+
+app_title: Alban's site editor
+site_url: https://albanbyamugisha.github.io
+display_url: https://albanbyamugisha.github.io
+
+# Only the "main" branch is edited here, so there is no review step.
+publish_mode: simple
+
+# Uploaded images go here in the repository and are served from /img/uploads/.
+media_folder: /src/img/uploads
+public_folder: /img/uploads
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 5242880 # 5 MB. Bigger files are refused.
+      slugify_filename: true # "My Photo (1).PNG" becomes "my-photo-1.png"
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1600 # Wider images are scaled down. Smaller ones are kept as they are.
+
+slug:
+  encoding: ascii
+
+editor:
+  preview: false # There is no live preview. Check the page after the site is built.
+
+collections:
+  # ---------------------------------------------------------------- Projects
+  - name: projects
+    label: Projects
+    label_singular: Project
+    description: Each project becomes a card on the home page and a page at /projects/name/.
+    icon: work
+    folder: /src/content/projects
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    identifier_field: title
+    slug:
+      template: '{{slug}}'
+      editable: [create] # The web address is fixed once the project is saved.
+      hint: The last part of the web address, for example geopulse. Lowercase letters, numbers and hyphens only.
+      pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, numbers and hyphens only']
+    summary: '{{title}} ({{category}}, {{date}})'
+    preview_path: /projects/{{slug}}/
+    sortable_fields: [title, date, category]
+    fields:
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: true
+        required: true
+        hint: 'On: the project is hidden from the site. Turn it off when it is ready to publish.'
+
+      - name: title
+        label: Title
+        widget: string
+        required: true
+        hint: Full project name, shown at the top of the project page.
+      - name: short_title
+        label: Short title
+        widget: string
+        required: true
+        hint: A shorter name for cards and menus.
+      - name: summary
+        label: Card text
+        widget: text
+        required: true
+        hint: One or two sentences shown on the project card.
+      - name: description
+        label: Search description
+        widget: text
+        required: true
+        hint: One sentence for search results and link previews. About 150 characters.
+      - name: category
+        label: Type of project
+        widget: select
+        required: true
+        default: fullstack
+        options:
+          - { label: Desktop app, value: desktop }
+          - { label: Full stack (web app with a back end), value: fullstack }
+          - { label: Front end (web pages only), value: frontend }
+      - name: date
+        label: Date
+        widget: string
+        required: true
+        pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Write the year and month like 2026-03']
+        hint: 'Year and month, written like 2026-03.'
+      - name: when
+        label: When (in words)
+        widget: string
+        required: false
+        hint: 'How the date is shown, for example "March to June 2026".'
+      - name: role
+        label: My role
+        widget: string
+        required: false
+        hint: What you did, for example "Back-end developer".
+      - name: team
+        label: Team
+        widget: string
+        required: false
+        hint: 'For example "Team of four" or "Solo project".'
+      - name: course
+        label: Course or unit
+        widget: string
+        required: false
+        hint: The course this was made for, if any.
+      - name: card_image
+        label: Card image
+        widget: image
+        required: true
+        hint: The picture on the project card. Upload a file or pick one already uploaded.
+      - name: card_alt
+        label: Card image description
+        widget: string
+        required: true
+        hint: Describe the picture in a short sentence, for people who cannot see it.
+      - name: card_is_screenshot
+        label: Card image is a screenshot
+        widget: boolean
+        default: false
+        required: false
+        hint: Turn on if the card image is a screenshot of the project.
+      - name: tech
+        label: Tools and technologies
+        label_singular: tool
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{label}}'
+        hint: One row for each tool used.
+        fields:
+          - name: id
+            label: Short name
+            widget: string
+            required: true
+            pattern: ['^[a-z0-9-]+$', 'Use lowercase letters, numbers and hyphens only']
+            hint: Lowercase, no spaces, for example java or mysql.
+          - name: label
+            label: Name shown
+            widget: string
+            required: true
+            hint: 'For example "Java" or "MySQL".'
+      - name: links
+        label: Links
+        label_singular: link
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{label}}'
+        hint: Buttons on the project page, such as the code on GitHub.
+        fields:
+          - name: label
+            label: Button text
+            widget: string
+            required: true
+          - name: url
+            label: Web address
+            widget: string
+            required: true
+            pattern: ['^https?://', 'Start with https://']
+          - name: icon
+            label: Icon name
+            widget: string
+            required: false
+            hint: 'The icon name the site uses, for example github. Leave it empty if you are not sure.'
+      - name: screenshot
+        label: Screenshot
+        widget: image
+        required: false
+        hint: A larger picture shown on the project page.
+      - name: screenshot_caption
+        label: Screenshot caption
+        widget: string
+        required: false
+      - name: external_url
+        label: External link (only if there is no project page)
+        widget: string
+        required: false
+        pattern: ['^https?://', 'Start with https://']
+        hint: If you fill this in, the card opens this address and no project page is made. Leave empty for a normal project page.
+
+      - name: problem
+        label: The problem
+        widget: markdown
+        required: false
+        hint: What was wrong or missing. Write for a reader who does not know the project.
+      - name: solution
+        label: The solution
+        widget: markdown
+        required: false
+        hint: What you built to fix it, in plain words.
+      - name: approach
+        label: How I approached it
+        widget: markdown
+        required: false
+        hint: The steps you took and why.
+      - name: flow_title
+        label: Flow heading
+        widget: string
+        required: false
+        hint: 'Heading for the step-by-step part, for example "How a ticket moves".'
+      - name: flow
+        label: Flow steps
+        label_singular: step
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{title}}'
+        hint: The steps of how the system works, in order.
+        fields:
+          - name: title
+            label: Step title
+            widget: string
+            required: true
+          - name: who
+            label: Who does it
+            widget: string
+            required: false
+            hint: 'For example "Student" or "System".'
+          - name: text
+            label: What happens
+            widget: text
+            required: true
+      - name: diagram
+        label: Diagram
+        widget: image
+        required: false
+        hint: A picture of the design, for example how the parts connect.
+      - name: diagram_caption
+        label: Diagram caption
+        widget: string
+        required: false
+      - name: choices
+        label: Design choices
+        label_singular: choice
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{problem}}'
+        hint: Decisions you made and why.
+        fields:
+          - name: problem
+            label: The problem
+            widget: text
+            required: true
+          - name: choice
+            label: What I chose
+            widget: text
+            required: true
+          - name: where_label
+            label: Where to see it (link text)
+            widget: string
+            required: false
+          - name: where_url
+            label: Where to see it (web address)
+            widget: string
+            required: false
+            hint: 'A link to the code or the page, starting with https://.'
+      - name: outcome
+        label: Outcome
+        widget: markdown
+        required: false
+        hint: What happened in the end. Only write what is true.
+      - name: limitations
+        label: Limitations
+        label_singular: limitation
+        widget: list
+        required: false
+        hint: Things the project does not do yet or does badly. One per row.
+        field: { name: item, label: Limitation, widget: string }
+      - name: next_steps
+        label: Next steps
+        label_singular: step
+        widget: list
+        required: false
+        hint: What you would do next. One per row.
+        field: { name: item, label: Next step, widget: string }
+      - name: roles_title
+        label: Roles heading
+        widget: string
+        required: false
+        hint: 'Heading for the team roles part, for example "Who did what".'
+      - name: roles
+        label: Roles
+        widget: markdown
+        required: false
+        hint: Who did what in the team.
+
+  # ------------------------------------------------------------------- Posts
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    description: Each post becomes a page at /blog/name/.
+    icon: article
+    folder: /src/content/posts
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    identifier_field: title
+    slug:
+      template: '{{slug}}'
+      editable: [create]
+      hint: The last part of the web address. Lowercase letters, numbers and hyphens only.
+      pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, numbers and hyphens only']
+    summary: '{{title}} ({{date}})'
+    preview_path: /blog/{{slug}}/
+    sortable_fields: [title, date, category]
+    fields:
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: true
+        required: true
+        hint: 'On: the post is hidden from the site. Turn it off when it is ready to publish.'
+      - name: title
+        label: Title
+        widget: string
+        required: true
+      - name: summary
+        label: Summary
+        widget: text
+        required: true
+        hint: One or two sentences shown in the blog list.
+      - name: description
+        label: Search description
+        widget: text
+        required: true
+        hint: One sentence for search results and link previews. About 150 characters.
+      - name: date
+        label: Date
+        widget: datetime
+        type: date
+        default: '{{now}}'
+        required: true
+        hint: The day the post is published.
+      - name: category
+        label: Topic
+        widget: select
+        required: true
+        default: engineering
+        options:
+          - { label: Education, value: education }
+          - { label: Engineering, value: engineering }
+          - { label: Security, value: security }
+          - { label: Everyday tech, value: everyday }
+      - name: cover
+        label: Cover image
+        widget: image
+        required: true
+        hint: The picture at the top of the post and on the blog list.
+      - name: cover_alt
+        label: Cover image description
+        widget: string
+        required: true
+        hint: Describe the picture in a short sentence, for people who cannot see it.
+      - name: linkedin_url
+        label: LinkedIn post (optional)
+        widget: string
+        required: false
+        pattern: ['^https://', 'Start with https://']
+        hint: The address of the LinkedIn post about this article, if there is one.
+      - name: body
+        label: Post text
+        widget: markdown
+        required: true
+        hint: 'Use the Image button for charts. Add a caption there. Finish with a heading called References.'
+        modes: [rich_text, raw]
+
+  # ------------------------------------------------------------ Certificates
+  - name: certificates
+    label: Certificates
+    label_singular: Certificate
+    description: Each certificate becomes a page at /certificates/name/.
+    icon: workspace_premium
+    folder: /src/content/certificates
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    identifier_field: title
+    slug:
+      template: '{{slug}}'
+      editable: [create]
+      pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, numbers and hyphens only']
+    summary: '{{title}} ({{issuer}})'
+    preview_path: /certificates/{{slug}}/
+    sortable_fields: [title, date, issuer]
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        required: true
+      - name: issuer
+        label: Issued by
+        widget: string
+        required: true
+      - name: date
+        label: Date
+        widget: string
+        required: true
+        pattern: ['^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$', 'Write 2026-02 or 2026-02-15']
+        hint: 'Year and month like 2026-02, or a full date like 2026-02-15.'
+      - name: category
+        label: Type
+        widget: string
+        required: true
+        default: Course
+        hint: 'For example Course or Competition. Use the same words as the other certificates.'
+      - name: image
+        label: Picture of the certificate
+        widget: image
+        required: true
+      - name: file
+        label: Certificate file (PDF or image)
+        widget: file
+        required: true
+        hint: The file people can download.
+      - name: verify_url
+        label: Verify link (optional)
+        widget: string
+        required: false
+        pattern: ['^https?://', 'Start with https://']
+        hint: A web address where the issuer confirms the certificate.
+      - name: summary
+        label: Summary
+        widget: text
+        required: true
+        hint: One or two sentences about what the certificate covers.
+
+# ------------------------------------------------------------ Single files
+singletons:
+  - name: profile
+    label: Profile
+    icon: person
+    file: /src/_data/profile.json
+    format: json
+    fields:
+      - { name: name, label: Full name, widget: string, required: true }
+      - { name: title, label: Title under the name, widget: string, required: true, hint: 'For example "Software engineering student".' }
+      - { name: email, label: Email, widget: string, required: true, pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', 'Write a full email address'] }
+      - name: phones
+        label: Phone numbers
+        label_singular: phone number
+        widget: list
+        required: false
+        field: { name: phone, label: Phone number, widget: string }
+      - { name: location, label: Location, widget: string, required: true }
+      - { name: university, label: University, widget: string, required: true }
+      - name: about
+        label: About text
+        label_singular: paragraph
+        widget: list
+        required: true
+        hint: One paragraph for each row.
+        field: { name: paragraph, label: Paragraph, widget: text }
+      - { name: now, label: What I am doing now, widget: text, required: false, hint: A sentence or two. Keep it current. }
+      - name: social
+        label: Social links
+        label_singular: link
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{label}}'
+        fields:
+          - { name: label, label: Name, widget: string, required: true, hint: 'For example GitHub or LinkedIn.' }
+          - { name: url, label: Web address, widget: string, required: true, pattern: ['^https?://', 'Start with https://'] }
+          - { name: icon, label: Icon name, widget: string, required: false, hint: 'The icon name the site uses. Leave empty if you are not sure.' }
+      - name: cv_file
+        label: CV file
+        widget: file
+        required: false
+        hint: The PDF people download from the Resume page.
+
+  - name: resume
+    label: Resume
+    icon: description
+    file: /src/_data/resume.json
+    format: json
+    fields:
+      - name: education
+        label: Education
+        label_singular: school
+        widget: list
+        required: true
+        collapsed: true
+        summary: '{{school}}'
+        fields:
+          - { name: school, label: School or university, widget: string, required: true }
+          - { name: place, label: Place, widget: string, required: false }
+          - { name: period, label: Years, widget: string, required: true, hint: 'For example "2025 to 2029 (expected)".' }
+          - { name: detail, label: Qualification, widget: text, required: false }
+      - name: experience
+        label: Experience and leadership
+        label_singular: role
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{role}}'
+        fields:
+          - { name: role, label: Role, widget: string, required: true }
+          - { name: organisation, label: Organisation, widget: string, required: false }
+          - { name: period, label: When, widget: string, required: true }
+          - { name: detail, label: What I do, widget: text, required: false }
+      - name: skills
+        label: Skills
+        label_singular: group
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{group}}'
+        hint: One row for each group, such as Programming or Databases.
+        fields:
+          - { name: group, label: Group name, widget: string, required: true }
+          - name: items
+            label: Skills in this group
+            label_singular: skill
+            widget: list
+            required: true
+            field: { name: skill, label: Skill, widget: string }
+      - name: competitions
+        label: Competitions
+        label_singular: competition
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{name}}'
+        fields:
+          - { name: name, label: Name, widget: string, required: true }
+          - { name: when, label: When, widget: string, required: false }
+          - { name: detail, label: What happened, widget: text, required: false }
+      - name: languages
+        label: Languages
+        label_singular: language
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{name}}'
+        fields:
+          - { name: name, label: Language, widget: string, required: true }
+          - { name: level, label: Level, widget: string, required: false, hint: 'For example proficient, native or basic.' }
+
+output:
+  json:
+    indent_style: space
+    indent_size: 2
