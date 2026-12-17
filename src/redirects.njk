@@ -6,4 +6,4 @@ pagination:
 permalink: "{{ r.from }}index.html"
 eleventyExcludeFromCollections: true
 ---
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Page moved</title><meta name="robots" content="noindex"><link rel="canonical" href="{{ site.url }}{{ r.to }}"><meta http-equiv="refresh" content="0; url={{ r.to }}"></head><body><p>This page has moved to <a href="{{ r.to }}">its new address</a>.</p></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="{{ csp.public }}"><title>Page moved</title><meta name="robots" content="noindex"><link rel="canonical" href="{{ site.url }}{{ r.to }}"><meta http-equiv="refresh" content="0; url={{ r.to }}"></head><body><p>This page has moved to <a href="{{ r.to }}">its new address</a>.</p></body></html>

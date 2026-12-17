@@ -3,10 +3,7 @@
   "title": "Software Engineering Student",
   "email": "albanbyamugisha@gmail.com",
   "phones": [
-    {
-      "label": "+256 769 858 515",
-      "tel": "+256769858515"
-    }
+    "+256 769 858 515"
   ],
   "location": "Mbarara, Uganda",
   "university": "MUST, class of 2029",
@@ -17,7 +14,6 @@
   ],
   "now": "Studying for a BSc in Software Engineering, expected 2029. Open to internships and trainee roles.",
   "cv_file": "/documents/byamugisha-alban-cv.pdf",
-  "site_url": "https://albanbyamugisha.github.io",
   "social": [
     {
       "label": "WhatsApp",
@@ -79,41 +75,5 @@
       "url": "https://www.tiktok.com/@albanbyamugisha",
       "icon": "tiktok"
     }
-  ],
-  "services": [
-    {
-      "icon": "desktop-outline",
-      "title": "Desktop applications",
-      "text": "Java Swing programs with JDBC, MySQL and role-based access."
-    },
-    {
-      "icon": "code-slash-outline",
-      "title": "Web development",
-      "text": "Interfaces and APIs with JavaScript, Express and Node.js."
-    },
-    {
-      "icon": "server-outline",
-      "title": "Databases",
-      "text": "Relational schemas, transactions and SQL."
-    },
-    {
-      "icon": "hardware-chip-outline",
-      "title": "Applied AI",
-      "text": "Language models, prompt design and the Model Context Protocol."
-    }
-  ],
-  "technologies": [
-    "java",
-    "javascript",
-    "html5",
-    "css",
-    "mysql",
-    "sqlite",
-    "express",
-    "nodedotjs",
-    "leaflet",
-    "git",
-    "github",
-    "postman"
   ]
 }
