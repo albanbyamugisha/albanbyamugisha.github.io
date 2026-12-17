@@ -1,0 +1,116 @@
+{
+  "seo": {
+    "title": "Alban Byamugisha | Software Engineering Student",
+    "description": "Portfolio of Alban Byamugisha, a software engineering student at Mbarara University of Science and Technology in Uganda.",
+    "share_image": ""
+  },
+  "about_heading": "About me",
+  "about": [
+    "I am an aspiring software engineer based in Mbarara, Uganda, and I enjoy turning everyday problems into working software. I have built desktop and web projects on my own and with classmates, from an IT request system in Java to a map that explains what an IP address can and cannot tell you.",
+    "I learn best by building. I ask questions, test what I make and write down what still needs work, so each project teaches me something for the next one.",
+    "I would like to join a team where I can contribute, take feedback and keep growing as an engineer."
+  ],
+  "show_about": true,
+  "show_now": true,
+  "now_heading": "Now",
+  "now_icon": "time-outline",
+  "now": "Studying for a BSc in Software Engineering, expected 2029. Open to internships and trainee roles.",
+  "buttons": [
+    {
+      "label": "View projects",
+      "url": "/projects/",
+      "icon": "folder-open-outline",
+      "style": "solid",
+      "show": true
+    },
+    {
+      "label": "Download CV",
+      "url": "/documents/byamugisha-alban-cv.pdf",
+      "icon": "download-outline",
+      "style": "plain",
+      "show": true
+    }
+  ],
+  "show_services": true,
+  "services_icon": "construct-outline",
+  "services_heading": "What I work on",
+  "services": [
+    {
+      "icon": "desktop-outline",
+      "title": "Desktop applications",
+      "text": "Java Swing programs with JDBC, MySQL and role-based access.",
+      "show": true
+    },
+    {
+      "icon": "code-slash-outline",
+      "title": "Web development",
+      "text": "Interfaces and APIs with JavaScript, Express and Node.js.",
+      "show": true
+    },
+    {
+      "icon": "server-outline",
+      "title": "Databases",
+      "text": "Relational schemas, transactions and SQL.",
+      "show": true
+    },
+    {
+      "icon": "hardware-chip-outline",
+      "title": "Applied AI",
+      "text": "Language models, prompt design and the Model Context Protocol.",
+      "show": true
+    }
+  ],
+  "show_technologies": true,
+  "technologies_icon": "layers-outline",
+  "technologies_heading": "Technologies",
+  "technologies": [
+    {
+      "tech": "java",
+      "show": true
+    },
+    {
+      "tech": "javascript",
+      "show": true
+    },
+    {
+      "tech": "html5",
+      "show": true
+    },
+    {
+      "tech": "css",
+      "show": true
+    },
+    {
+      "tech": "mysql",
+      "show": true
+    },
+    {
+      "tech": "sqlite",
+      "show": true
+    },
+    {
+      "tech": "express",
+      "show": true
+    },
+    {
+      "tech": "nodedotjs",
+      "show": true
+    },
+    {
+      "tech": "leaflet",
+      "show": true
+    },
+    {
+      "tech": "git",
+      "show": true
+    },
+    {
+      "tech": "github",
+      "show": true
+    },
+    {
+      "tech": "postman",
+      "show": true
+    }
+  ]
+}

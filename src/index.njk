@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+permalink: /
+nav: /
+---
+{%- from "partials/macros.njk" import logo, icon, sectionHead with context -%}
+<article class="about active">
+{%- if home.show_about %}<header><h2 class="h2 article-title">{{ home.about_heading }}</h2></header>
+<section class="about-text">{% for p in home.about %}<p>{{ p }}</p>{% endfor %}</section>{% endif %}
+{%- if home.show_now and home.now %}
+<div class="person content-card now"><div class="icon-box">{{ icon(home.now_icon) }}</div><div><h3 class="h4">{{ home.now_heading }}</h3><p>{{ home.now }}</p></div></div>{% endif %}
+{%- if (home.buttons | shown).length %}
+<div class="btn-row">{% for b in home.buttons | shown %}<a class="form-btn{% if b.style == 'solid' %} solid{% endif %}" href="{{ b.url }}">{{ icon(b.icon) }}<span>{{ b.label }}</span></a>{% endfor %}</div>{% endif %}
+{%- if home.show_services and (home.services | shown).length %}
+<section class="service">{{ sectionHead(home.services_icon, home.services_heading) }}<ul class="service-list">{% for s in home.services | shown %}<li class="service-item"><div class="service-icon-box"><div class="icon-box">{{ icon(s.icon) }}</div></div><div class="service-content-box"><h4 class="h4 service-item-title">{{ s.title }}</h4><p class="service-item-text">{{ s.text }}</p></div></li>{% endfor %}</ul></section>{% endif %}
+{%- if home.show_technologies and (home.technologies | shown).length %}
+<section class="section-space">{{ sectionHead(home.technologies_icon, home.technologies_heading) }}<div class="tech-grid">{% for t in home.technologies | shown %}<a href="/projects/?tech={{ t.tech }}">{{ logo(t.tech, techs[t.tech].label) }}<span>{{ techs[t.tech].label }}</span></a>{% endfor %}</div></section>{% endif %}</article>

@@ -1,0 +1,136 @@
+{
+  "seo": {
+    "title": "Resume | Alban Byamugisha",
+    "description": "Education, experience and skills of Alban Byamugisha, software engineering student.",
+    "share_image": ""
+  },
+  "heading": "Resume",
+  "buttons": [
+    {
+      "label": "Download CV",
+      "url": "/documents/byamugisha-alban-cv.pdf",
+      "icon": "download-outline",
+      "style": "solid",
+      "show": true
+    },
+    {
+      "label": "Print or save as PDF",
+      "url": "",
+      "icon": "print-outline",
+      "style": "print",
+      "show": true
+    }
+  ],
+  "education_heading": "Education",
+  "education_icon": "school-outline",
+  "show_education": true,
+  "education": [
+    {
+      "school": "Mbarara University of Science and Technology",
+      "place": "",
+      "period": "2025 to 2029 (expected)",
+      "detail": "Bachelor of Science in Software Engineering."
+    },
+    {
+      "school": "St. Balikudembe Secondary School",
+      "place": "Kisoga",
+      "period": "2023 to 2024",
+      "detail": "Uganda Advanced Certificate of Education: Physics, Economics and Mathematics, with ICT and General Paper."
+    },
+    {
+      "school": "Mwizi Secondary School",
+      "place": "",
+      "period": "2018 to 2022",
+      "detail": "Uganda Certificate of Education."
+    }
+  ],
+  "experience_heading": "Experience and leadership",
+  "experience_icon": "briefcase-outline",
+  "show_experience": true,
+  "experience": [
+    {
+      "role": "ICSC Ambassador",
+      "organisation": "Uganda",
+      "period": "October 2026 to present",
+      "detail": "Encourages students to enter the International Computer Science Competition and supports computer science outreach."
+    }
+  ],
+  "skills_heading": "Skills",
+  "skills_icon": "construct-outline",
+  "show_skills": true,
+  "skills": [
+    {
+      "group": "Programming",
+      "items": [
+        "Java",
+        "JavaScript",
+        "Python",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "group": "Databases",
+      "items": [
+        "MySQL",
+        "MariaDB",
+        "SQLite"
+      ]
+    },
+    {
+      "group": "Frameworks and tools",
+      "items": [
+        "Express",
+        "Node.js",
+        "Leaflet",
+        "Git",
+        "GitHub",
+        "Postman"
+      ]
+    },
+    {
+      "group": "Applied AI",
+      "items": [
+        "Language models",
+        "Prompt design",
+        "Model Context Protocol"
+      ]
+    }
+  ],
+  "competitions_heading": "Competitions",
+  "competitions_icon": "trophy-outline",
+  "show_competitions": true,
+  "competitions": [
+    {
+      "name": "International Computer Science Competition",
+      "when": "July 2026",
+      "detail": "Took part in the qualification round."
+    },
+    {
+      "name": "StepUp Essay Competition",
+      "when": "July 2026",
+      "detail": "Took part."
+    }
+  ],
+  "languages_heading": "Languages",
+  "languages_icon": "chatbubbles-outline",
+  "show_languages": true,
+  "languages": [
+    {
+      "name": "English",
+      "level": "proficient"
+    },
+    {
+      "name": "Runyankole and Rukiga",
+      "level": "native"
+    },
+    {
+      "name": "Luganda",
+      "level": "proficient"
+    },
+    {
+      "name": "Kiswahili",
+      "level": "basic"
+    }
+  ]
+}
