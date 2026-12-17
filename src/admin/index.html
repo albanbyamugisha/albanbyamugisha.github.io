@@ -2,17 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://avatars.githubusercontent.com https://raw.githubusercontent.com; connect-src 'self' blob: data: https://api.github.com https://raw.githubusercontent.com; media-src blob:; frame-src blob:; manifest-src blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Site editor</title>
   </head>
   <body>
-    <!-- Sveltia CMS 5.10.0, pinned. To update: change the version in the address, then
-         recompute the hash (steps in docs/editing.md). -->
-    <script
-      src="https://unpkg.com/@sveltia/cms@5.10.0/dist/sveltia-cms.js"
-      integrity="sha384-/4QnyhwO0LoL6CvYRn2bftiZd7Pdj/mngt+6vu11F/OCeE3QIoqEkJ9gpUfq/NGf"
-      crossorigin="anonymous"
-    ></script>
+    <!-- Sveltia CMS, copied from node_modules at build time (version pinned in package.json).
+         Nothing is loaded from unpkg. -->
+    <script src="/admin/sveltia-cms.js"></script>
   </body>
 </html>
