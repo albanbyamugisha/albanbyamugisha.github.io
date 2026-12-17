@@ -6,7 +6,7 @@ date: 2026-12-17
 category: everyday
 cover: /img/uploads/cover-battery.webp
 cover_alt: "A battery with bars that fade from left to right"
-draft: true
+draft: false
 ---
 
 ## Abstract
