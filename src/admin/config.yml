@@ -426,10 +426,13 @@ collections:
         hint: 'Year and month like 2026-02, or a full date like 2026-02-15.'
       - name: category
         label: Type
-        widget: string
+        widget: select
         required: true
-        default: Course
-        hint: 'For example Course or Competition. Use the same words as the other certificates.'
+        default: courses
+        options:
+          - { label: Course, value: courses }
+          - { label: Competition, value: competitions }
+          - { label: Recognition, value: recognition }
       - name: image
         label: Picture of the certificate
         widget: image
