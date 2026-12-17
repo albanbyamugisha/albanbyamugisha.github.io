@@ -158,9 +158,12 @@ collections:
             summary: '{{label}}'
             label_singular: link
           - name: cv_file
-            label: CV file
+            label: CV file (PDF)
             widget: file
-            required: false
+            accept: application/pdf
+            media_folder: /src/documents
+            public_folder: /documents
+            hint: 'Upload the new CV as a PDF, up to 5 MB. Every CV button on the site then opens it. The file may have any name.'
           - name: menu
             label: Menu
             widget: list

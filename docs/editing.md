@@ -110,6 +110,14 @@ These stay in the files, because a wrong change could break or weaken the site: 
 - Files over 5 MB are refused. Pictures are turned into WebP and made at most 1600 pixels wide.
 - Always write the image description (alt text). It is read out for people who cannot see the picture.
 
+## Replace the CV
+
+1. Open Site settings and find CV file (PDF).
+2. Click Replace, then upload the new PDF. It must be 5 MB or smaller and can have any name.
+3. Click Save, then publish as usual.
+
+The address `/documents/byamugisha-alban-cv.pdf` always opens the newest CV, so links you already shared keep working. The CV is public: check which phone number and address it shows.
+
 ## Save a draft
 
 Draft is on by default for new projects and posts. While it is on, the item is saved but the site does not show it. Save as often as you like. To publish, turn Draft off, save, and then publish the change (next part).
