@@ -1045,6 +1045,108 @@ collections:
                 required: false
             summary: '{{name}}'
             label_singular: row
+      - name: contact
+        label: Contact page
+        file: /src/_data/contact.json
+        format: json
+        fields:
+          - name: seo
+            label: Search and sharing
+            widget: object
+            collapsed: true
+            fields:
+              - name: title
+                label: Page title (shown in the browser tab and search results)
+                widget: string
+                required: true
+              - name: description
+                label: Search description
+                widget: text
+                required: true
+              - name: share_image
+                label: Share image
+                widget: image
+                required: false
+                hint: The picture shown when the page is shared. Leave empty to use the site share image.
+          - name: heading
+            label: Heading
+            widget: string
+            required: true
+          - name: intro
+            label: Text at the top
+            widget: list
+            required: false
+            field:
+              name: item
+              label: Paragraph
+              widget: string
+            label_singular: paragraph
+          - name: buttons
+            label: Buttons
+            widget: list
+            required: false
+            collapsed: true
+            fields:
+              - name: label
+                label: Text
+                widget: string
+                required: true
+              - name: url
+                label: Link
+                widget: string
+                required: false
+                hint: For example mailto:you@example.com or /documents/byamugisha-alban-cv.pdf.
+              - name: icon
+                label: Icon
+                widget: string
+                required: false
+                hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+                pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
+              - name: style
+                label: Look
+                widget: select
+                options:
+                  - label: Filled
+                    value: solid
+                  - label: Outline
+                    value: plain
+                default: plain
+              - name: show
+                label: Show on site
+                widget: boolean
+                default: true
+            summary: '{{label}}'
+            label_singular: button
+          - name: show_contacts
+            label: Show the contact details
+            widget: boolean
+            default: true
+            hint: The details themselves are edited in Site settings, under contacts.
+          - name: contacts_heading
+            label: Contact details heading
+            widget: string
+            required: false
+          - name: contacts_icon
+            label: Contact details icon
+            widget: string
+            required: false
+            hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+            pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
+          - name: show_social
+            label: Show the social links
+            widget: boolean
+            default: true
+            hint: The links themselves are edited in Site settings, under social links.
+          - name: social_heading
+            label: Social links heading
+            widget: string
+            required: false
+          - name: social_icon
+            label: Social links icon
+            widget: string
+            required: false
+            hint: Pick an icon name from https://ionic.io/ionicons , for example home-outline, mail-outline, school-outline, code-slash-outline. A wrong name shows a plain circle.
+            pattern: ['^[a-z0-9-]*$', 'Use only small letters, numbers and hyphens']
       - name: categories
         label: Categories
         file: /src/_data/categories.json

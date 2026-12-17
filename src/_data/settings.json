@@ -145,7 +145,7 @@
     },
     {
       "label": "Contact",
-      "url": "mailto:albanbyamugisha@gmail.com",
+      "url": "/contact/",
       "icon": "mail-outline",
       "show": true
     }

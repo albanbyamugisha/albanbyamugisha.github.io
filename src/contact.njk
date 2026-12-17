@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+permalink: /contact/
+nav: /contact/
+---
+{%- from "partials/macros.njk" import icon, sectionHead with context -%}
+<article class="contact-page active"><header><h2 class="h2 article-title">{{ contact.heading }}</h2></header>
+{%- if contact.intro and contact.intro.length %}<section class="about-text">{% for p in contact.intro %}<p>{{ p }}</p>{% endfor %}</section>{% endif %}
+{%- if (contact.buttons | shown).length %}<div class="btn-row">{% for b in contact.buttons | shown %}<a class="form-btn{% if b.style == 'solid' %} solid{% endif %}" href="{{ b.url }}">{{ icon(b.icon) }}<span>{{ b.label }}</span></a>{% endfor %}</div>{% endif %}
+{%- if contact.show_contacts and (settings.contacts | shown).length %}<section class="section-space">{{ sectionHead(contact.contacts_icon, contact.contacts_heading) }}<ul class="contact-cards">{% for c in settings.contacts | shown %}<li class="content-card"><div class="icon-box">{% ionicon c.icon %}</div><div><p class="contact-title">{{ c.label }}</p>{% if c.link %}<a href="{{ c.link }}" class="contact-link">{{ c.value }}</a>{% else %}<p class="contact-value">{{ c.value }}</p>{% endif %}</div></li>{% endfor %}</ul></section>{% endif %}
+{%- if contact.show_social and (settings.social | shown).length %}<section class="section-space">{{ sectionHead(contact.social_icon, contact.social_heading) }}<ul class="social-chips">{% for s in settings.social | shown %}<li><a class="chip" href="{{ s.url }}">{% if icons[s.icon] %}{{ icons[s.icon] | safe }}{% else %}{% ionicon s.icon %}{% endif %}<span>{{ s.label }}</span></a></li>{% endfor %}</ul></section>{% endif %}
+</article>

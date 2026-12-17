@@ -1,0 +1,34 @@
+{
+  "seo": {
+    "title": "Contact | Alban Byamugisha",
+    "description": "How to reach Alban Byamugisha, a software engineering student looking for internships and graduate trainee roles.",
+    "share_image": ""
+  },
+  "heading": "Contact",
+  "intro": [
+    "I am looking for internships and graduate trainee roles in software engineering.",
+    "You can reach me by email, phone or WhatsApp, or through the links below."
+  ],
+  "buttons": [
+    {
+      "label": "Send an email",
+      "url": "mailto:albanbyamugisha@gmail.com",
+      "icon": "mail-outline",
+      "style": "solid",
+      "show": true
+    },
+    {
+      "label": "Download CV",
+      "url": "/documents/byamugisha-alban-cv.pdf",
+      "icon": "download-outline",
+      "style": "plain",
+      "show": true
+    }
+  ],
+  "show_contacts": true,
+  "contacts_heading": "Reach me",
+  "contacts_icon": "call-outline",
+  "show_social": true,
+  "social_heading": "Find me online",
+  "social_icon": "globe-outline"
+}

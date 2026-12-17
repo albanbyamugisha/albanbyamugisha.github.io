@@ -33,9 +33,12 @@ try {
   edit("src/_data/resume.json", (d) => { d.heading = "ZZ Resume"; d.education.push({ school: "ZZ School", place: "", period: "2000", detail: "ZZ detail" }); d.skills_heading = "ZZ Skills"; d.buttons[0].label = "ZZ Download"; });
   edit("src/_data/categories.json", (d) => { d.project_categories[0].label = "ZZ Cat"; d.certificate_categories[0].label = "ZZ CertCat"; });
   edit("src/_data/technologies.json", (d) => { d.technologies.find((t) => t.id === "java").label = "ZZ Tech"; });
+  edit("src/_data/contact.json", (d) => { d.heading = "ZZ Contact"; d.intro.push("ZZ contact text"); d.social_heading = "ZZ Online"; });
   edit("src/_data/redirects.json", (d) => { d.redirects.push({ from: "/zz-old/", to: "/projects/" }); });
   build("e1");
   const home = read("e1", ""), resume = read("e1", "resume"), projects = read("e1", "projects"), certs = read("e1", "certificates"), blog = read("e1", "blog");
+  const contactPage = read("e1", "contact");
+  has(contactPage, "ZZ Contact", "contact.heading"); has(contactPage, "ZZ contact text", "contact.intro"); has(contactPage, "ZZ Online", "contact.social_heading"); has(contactPage, "ZZ 123", "settings.contacts on the contact page");
   has(home, "ZZ Title One", "settings.title"); has(home, "ZZ Contact", "settings.contacts add"); has(home, "ZZ Menu", "settings.menu");
   has(home, "ZZ About", "home.about_heading"); has(home, "ZZ Home Title", "home.seo.title"); has(home, "ZZ Service", "home.services add"); has(home, "ZZ Now", "home.now_heading"); has(home, "ZZ Button", "home.buttons");
   has(projects, "ZZ Sort", "labels.sort"); has(projects, "ZZ Projects", "labels.projects_page.heading"); has(projects, "ZZ Cat", "categories label"); has(projects, "ZZ All", "labels.all");

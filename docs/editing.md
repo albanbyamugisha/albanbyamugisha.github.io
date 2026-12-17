@@ -46,6 +46,7 @@ Open the editor and use these screens. The first group is under **Site settings 
 |---|---|
 | Name, title, photo, site address, share image, browser icon | Site settings |
 | Sidebar contacts, social links, CV file | Site settings |
+| Contact page heading, text and buttons | Contact page (the details and links come from Site settings) |
 | Menu items and their icons | Site settings |
 | Home page text, buttons, services, technologies, search description | Home page |
 | Page titles and search descriptions of the Projects, Certificates and Blog pages | Page headings and labels |
