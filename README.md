@@ -4,6 +4,9 @@ Portfolio of Alban Byamugisha, software engineering student at Mbarara Universit
 
 The pages are plain HTML and CSS in `site/`. To preview them, run `python3 -m http.server --directory site` and open the address it prints.
 
-A push to `main` publishes `site/` through GitHub Pages.
+## Branches
+
+- `main` is for development. Changes go here first.
+- `prod` is the live site. Merging `main` into `prod` publishes `site/` through GitHub Pages.
 
 The layout is based on the vCard template by codewithsadee (see `LICENSE`). Photo sources are in `docs/image-credits.md`.
