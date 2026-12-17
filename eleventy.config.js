@@ -71,6 +71,14 @@ export default function (eleventyConfig) {
   let md;
   eleventyConfig.amendLibrary("md", (lib) => {
     md = lib;
+    // Give each heading an id made from its text, so "## References" can be styled and linked.
+    const open = lib.renderer.rules.heading_open;
+    lib.renderer.rules.heading_open = (tokens, i, options, env, self) => {
+      const text = tokens[i + 1].children.map((t) => t.content).join("");
+      const id = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (id) tokens[i].attrSet("id", id);
+      return open ? open(tokens, i, options, env, self) : self.renderToken(tokens, i, options);
+    };
   });
   eleventyConfig.addFilter("md", (text) => (text ? md.render(String(text)) : ""));
   eleventyConfig.addFilter("mdInline", (text) => (text ? md.renderInline(String(text)) : ""));

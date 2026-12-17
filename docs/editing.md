@@ -28,7 +28,15 @@ Use the token:
 
 The browser remembers the token. On a shared computer, sign out when you finish, using the menu at the top right. When the token expires, make a new one the same way.
 
-Never paste the token into a file, a chat or the repository. If it leaks, delete it in GitHub under Developer settings and make a new one.
+Keep the token safe:
+
+- Use a fine-grained token for this one repository only, with Contents set to Read and write and nothing else.
+- Give it a short expiry. 30 to 90 days is enough. Make a new one when it ends.
+- The token is kept in the browser's storage for this site. Sign out when you use a shared computer, and do not sign in on a computer you do not trust.
+- Never paste the token into a file, a chat or the repository.
+- If it may have leaked, delete it at once in GitHub under Developer settings, Personal access tokens. Then check the repository's recent commits for changes you did not make, and make a new token.
+
+To lower the risk, no page on this site runs a script from another site. The editor script and the page scripts are served from this site only, and every page carries a Content-Security-Policy.
 
 ## Add a project
 
@@ -58,7 +66,7 @@ Never paste the token into a file, a chat or the repository. If it leaks, delete
 
 Draft is on by default for new projects and posts. While it is on, the item is saved but the site does not show it. Save as often as you like. To publish, turn Draft off, save, and then publish the change (next part).
 
-Note: every save is a commit on `main`. A draft is hidden by the site build, not by the editor. The site must be built to skip drafts. Check this on the preview before you publish.
+Note: every save is a commit on `main`. A draft is hidden by the site build, not by the editor. The build leaves drafts out of pages, lists and the sitemap. To see them on your computer, run `SHOW_DRAFTS=1 npm run build` and open `_site/`.
 
 ## How a change reaches the live site
 
@@ -105,12 +113,14 @@ Sources:
 
 ## Update the editor
 
-The editor script is pinned to one version, with a hash, in `src/admin/index.html`. To update:
+The editor script comes from the `@sveltia/cms` package. Its exact version is in `package.json`, and `npm run build` copies the script and its parts into `/admin/`. Nothing is loaded from unpkg.
 
-1. Find the newest version at https://www.npmjs.com/package/@sveltia/cms .
-2. Replace the version in the script address.
-3. Make the new hash: `curl -sL https://unpkg.com/@sveltia/cms@NEW/dist/sveltia-cms.js | openssl dgst -sha384 -binary | openssl base64 -A`
-4. Put `sha384-` and that result in the `integrity` value.
-5. Open the editor page and check that the sign-in screen shows with no errors.
+To update:
 
-The documentation advises against pinning, because pinned copies miss fixes. If you pin, check for updates every few months.
+1. See the newest version at https://www.npmjs.com/package/@sveltia/cms .
+2. Run `npm install --save-dev --save-exact @sveltia/cms@NEW` (`NEW` is the version number).
+3. Run `npm run build`, open `/admin/` and check that the sign-in screen shows. Look at the browser console for blocked requests.
+
+Two things are still requested from other hosts, and the page policy allows only the first: the editor's fonts come from cdn.jsdelivr.net (fonts only, no scripts). The editor also tries to check unpkg for a newer version and githubstatus.com for GitHub's status. The policy blocks both. The editor works without them.
+
+The policy for this page is in `src/admin/index.html`. It allows connections only to `api.github.com` and `raw.githubusercontent.com`.
