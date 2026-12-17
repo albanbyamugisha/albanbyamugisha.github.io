@@ -1,6 +1,6 @@
 // Checks every content and data file before the site is built.
 // A problem stops the build with a message that names the file and the field.
-import { readJson, exists, listFiles, frontMatter, report } from "./lib.mjs";
+import { readJson, readText, exists, listFiles, frontMatter, report } from "./lib.mjs";
 
 const problems = [];
 const bad = (file, field, msg) => problems.push(file + (field ? ', field "' + field + '"' : "") + ": " + msg);
@@ -12,6 +12,7 @@ const showDrafts = process.env.SHOW_DRAFTS === "1";
 
 const needImage = (file, field, value) => {
   if (!value) return;
+  if (!/^https?:/.test(value) && (!/^\/[\w\-./ ]+$/.test(value) || value.includes(".."))) return bad(file, field, 'the path "' + value + '" has characters that are not allowed.');
   if (/^https?:/.test(value)) return;
   if (!value.startsWith("/")) return bad(file, field, 'the path "' + value + '" must start with /');
   if (!exists("src" + value)) bad(file, field, 'the file "' + value + '" does not exist. Upload it again or choose another.');
@@ -99,6 +100,27 @@ for (const t of readJson(TECH).technologies) {
 for (const [k, list] of Object.entries(cats)) {
   const s = new Set();
   for (const c of list) { if (s.has(c.key)) bad("src/_data/categories.json", k, 'the key "' + c.key + '" appears twice.'); s.add(c.key); }
+}
+// Only these kinds of file may be published from the upload folders. Pages and SVG files can carry scripts.
+const FILES = /\.(webp|png|jpe?g|gif|pdf)$/i;
+for (const dir of ["src/img", "src/images", "src/documents", "src/credentials"]) {
+  for (const f of listFiles(dir)) if (!f.endsWith(".gitkeep") && !FILES.test(f)) bad(f, "", "this kind of file is not allowed. Use WebP, PNG, JPG, GIF or PDF.");
+}
+for (const f of listFiles("src/logos")) {
+  if (!f.endsWith(".svg")) bad(f, "", "built-in logos must be SVG files.");
+  else if (/<script|<foreignObject|\son\w+\s*=|javascript:|<!ENTITY|href\s*=\s*["'](?!#)/i.test(readText(f))) bad(f, "", "this logo contains code or outside links.");
+}
+// Icon names and colours go straight into the page, so their form is fixed.
+const walk = (file, value, field) => {
+  if (Array.isArray(value)) return value.forEach((v) => walk(file, v, field));
+  if (value && typeof value === "object") return Object.entries(value).forEach(([k, v]) => walk(file, v, k));
+  if (typeof value === "string" && value && /(^|_)icon$/.test(field || "") && !value.startsWith("/") && !/^[a-z0-9-]+$/.test(value)) bad(file, field, 'the icon name "' + value + '" may only have small letters, numbers and hyphens.');
+};
+for (const f of listFiles("src/_data", ".json")) if (!f.endsWith("icons.json")) walk(f, readJson(f));
+for (const dir of ["projects", "posts", "certificates"]) for (const f of listFiles("src/content/" + dir, ".md")) { try { walk(f, frontMatter(f).data); } catch { /* reported above */ } }
+for (const t of readJson(TECH).technologies) {
+  if (t.id && !/^[a-z0-9-]+$/.test(t.id)) bad(TECH, "id", 'the key "' + t.id + '" may only have small letters, numbers and hyphens.');
+  if (t.brand && !/^(#[0-9a-f]{3,8}|[a-z]+|var\(--[a-z0-9-]+\))$/i.test(t.brand)) bad(TECH, "brand", 'the colour "' + t.brand + '" must look like #14264f.');
 }
 const home = readJson("src/_data/home.json");
 for (const t of home.technologies || []) if (!techs.has(t.tech)) bad("src/_data/home.json", "technologies", 'the technology "' + t.tech + '" is not on the Technologies screen.');

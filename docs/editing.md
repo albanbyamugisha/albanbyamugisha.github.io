@@ -68,7 +68,7 @@ Rules that apply to every list:
 - An empty optional field leaves no empty heading or box.
 - Categories and technologies have a **key**. Projects, posts and certificates store that key. Do not rename a key that is in use: items with the old key would lose their category and the build stops. Add a new one and move the items instead.
 - Icons: type the name of an icon from <https://ionic.io/ionicons>, for example `mail-outline`. A wrong name shows a plain circle and a warning in the build log.
-- Technology logos: use the built-in one with the same key, or upload an SVG or PNG. An uploaded SVG is shown as a picture and its code is never put in the page.
+- Technology logos: use the built-in one with the same key, or upload a PNG or WebP picture. SVG files and web pages cannot be uploaded, because they can carry code.
 - Text written in the editor cannot add scripts, frames, forms or event handlers. They are removed when the site is built. Pictures with captions and tables still work.
 
 ## What is not edited in the editor
