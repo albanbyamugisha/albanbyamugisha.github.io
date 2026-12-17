@@ -97,5 +97,4 @@ Write them like a short research paper, in this order: the problem, proposed sol
 
 ## What is next
 
-- A Contact page
-- A first real save through the editor, to confirm that it works from sign-in to `main`
+- Test a PDF upload for the CV through the editor, then publish it
