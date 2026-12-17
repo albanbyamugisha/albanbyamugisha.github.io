@@ -1,7 +1,7 @@
 name: Deploy site
 on:
   push:
-    branches: [main]
+    branches: [prod]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/prod'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
