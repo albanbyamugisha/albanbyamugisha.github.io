@@ -58,6 +58,7 @@ src/
   css/  js/    styles and scripts
   img/         images
 docs/          editing guide and image credits
+AGENTS.md      rules for working on this site
 .github/       checks and publishing
 ```
 
