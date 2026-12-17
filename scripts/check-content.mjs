@@ -1,5 +1,6 @@
 // Checks every content and data file before the site is built.
 // A problem stops the build with a message that names the file and the field.
+import yaml from "js-yaml";
 import { readJson, readText, exists, listFiles, frontMatter, report } from "./lib.mjs";
 
 const problems = [];
@@ -13,7 +14,7 @@ const showDrafts = process.env.SHOW_DRAFTS === "1";
 const needImage = (file, field, value) => {
   if (!value) return;
   if (!/^https?:/.test(value) && (!/^\/[\w\-./ ]+$/.test(value) || value.includes(".."))) return bad(file, field, 'the path "' + value + '" has characters that are not allowed.');
-  if (/^https?:/.test(value)) return;
+  if (/^https?:/.test(value)) { if (!/^https?:\/\/[\w\-.~/%?=&:]+$/.test(value)) bad(file, field, 'the link "' + value + '" has characters that are not allowed.'); return; }
   if (!value.startsWith("/")) return bad(file, field, 'the path "' + value + '" must start with /');
   if (!exists("src" + value)) bad(file, field, 'the file "' + value + '" does not exist. Upload it again or choose another.');
 };
@@ -26,6 +27,20 @@ const dateOk = (file, d, field) => {
   const v = d[field] instanceof Date ? d[field].toISOString().slice(0, 10) : String(d[field] ?? "");
   if (v && !DATE.test(v.slice(0, 10))) bad(file, field, 'the date "' + v + '" must look like 2026-03 or 2026-03-15.');
 };
+
+// Only the fields that exist in the editor may be used at the top of a content file.
+// Eleventy has other settings, such as permalink, that could change how a file is built.
+const editor = yaml.load(readText("src/admin/config.yml"));
+for (const dir of ["projects", "posts", "certificates"]) {
+  const allowed = new Set(editor.collections.find((c) => c.name === dir).fields.map((f) => f.name).filter((n) => n !== "body"));
+  for (const file of listFiles("src/content/" + dir)) {
+    if (/\.11tydata\.js$|\.gitkeep$/.test(file)) continue;
+    if (!file.endsWith(".md")) { bad(file, "", "only .md files belong here."); continue; }
+    let keysUsed = [];
+    try { keysUsed = Object.keys(frontMatter(file).data); } catch { continue; }
+    for (const k of keysUsed) if (!allowed.has(k)) bad(file, k, "this setting is not one of the editor's fields.");
+  }
+}
 
 const seen = new Map();
 const claim = (url, file) => {
@@ -94,13 +109,26 @@ for (const t of readJson(TECH).technologies) {
   if (ids.has(t.id)) bad(TECH, "id", 'the key "' + t.id + '" appears twice.');
   ids.add(t.id);
   if (!t.id || !t.label) bad(TECH, "technologies", "each technology needs a key and a name.");
-  if (t.logo) needImage(TECH, "logo", t.logo);
+  if (t.logo && !t.logo.startsWith("/")) bad(TECH, "logo", "upload the logo. A link to another site is not allowed.");
+  else if (t.logo) needImage(TECH, "logo", t.logo);
   else if (!exists("src/logos/" + t.id + ".svg")) bad(TECH, "logo", 'there is no built-in logo for "' + t.id + '". Upload one.');
 }
 for (const [k, list] of Object.entries(cats)) {
   const s = new Set();
   for (const c of list) { if (s.has(c.key)) bad("src/_data/categories.json", k, 'the key "' + c.key + '" appears twice.'); s.add(c.key); }
 }
+// Built-in logos: simple shapes and plain attributes only. No comments, entities, prefixes or code.
+const SVG_TAGS = new Set(["svg", "g", "path", "circle", "ellipse", "rect", "line", "polygon", "polyline", "title"]);
+const SVG_ATTRS = new Set(["xmlns", "viewBox", "width", "height", "fill", "fill-rule", "clip-rule", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "d", "cx", "cy", "r", "rx", "ry", "x", "y", "x1", "x2", "y1", "y2", "points", "transform", "opacity", "role"]);
+const plainSvg = (text) => {
+  const t = text.trim();
+  const rest = t.replace(/<(\/?)([a-zA-Z]+)((?:\s+[a-zA-Z0-9-]+="[^"<>&]*")*)\s*\/?>/g, (all, close, tag, attrs) => {
+    if (!SVG_TAGS.has(tag)) return "<";
+    for (const a of attrs.matchAll(/([a-zA-Z0-9-]+)="/g)) if (!SVG_ATTRS.has(a[1])) return "<";
+    return "";
+  });
+  return t.startsWith("<svg") && !/[<>&\0]/.test(rest);
+};
 // Only these kinds of file may be published from the upload folders. Pages and SVG files can carry scripts.
 const FILES = /\.(webp|png|jpe?g|gif|pdf)$/i;
 for (const dir of ["src/img", "src/images", "src/documents", "src/credentials"]) {
@@ -108,7 +136,7 @@ for (const dir of ["src/img", "src/images", "src/documents", "src/credentials"])
 }
 for (const f of listFiles("src/logos")) {
   if (!f.endsWith(".svg")) bad(f, "", "built-in logos must be SVG files.");
-  else if (/<script|<foreignObject|\son\w+\s*=|javascript:|<!ENTITY|href\s*=\s*["'](?!#)/i.test(readText(f))) bad(f, "", "this logo contains code or outside links.");
+  else if (!plainSvg(readText(f))) bad(f, "", "this logo may only contain simple shapes.");
 }
 // Icon names and colours go straight into the page, so their form is fixed.
 const walk = (file, value, field) => {
