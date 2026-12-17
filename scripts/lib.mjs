@@ -5,6 +5,7 @@ import yaml from "js-yaml";
 
 export const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 export const readJson = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
+export const readText = (p) => fs.readFileSync(path.join(root, p), "utf8");
 export const exists = (p) => fs.existsSync(path.join(root, p));
 
 export function listFiles(dir, ext) {
