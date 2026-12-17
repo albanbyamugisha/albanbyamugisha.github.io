@@ -122,6 +122,13 @@ try {
   build("e6");
   checks++;
 
+  // 7. A newly uploaded CV replaces the old one at the same address
+  fs.writeFileSync(path.join(tmp, "src/documents/zz-new-cv.pdf"), "%PDF-1.4 ZZ new CV");
+  edit("src/_data/settings.json", (d) => { d.cv_file = "/documents/zz-new-cv.pdf"; });
+  build("e7");
+  has(fs.readFileSync(path.join(tmp, "e7/documents/byamugisha-alban-cv.pdf"), "latin1"), "ZZ new CV", "new CV upload");
+  has(read("e7", "resume"), "/documents/byamugisha-alban-cv.pdf", "CV button");
+
 } catch (e) {
   problems.push("the test could not finish: " + (e.stderr ? e.stderr.toString().slice(0, 600) : e.message));
 } finally {

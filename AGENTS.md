@@ -98,5 +98,5 @@ Write them like a short research paper, in this order: the problem, proposed sol
 ## What is next
 
 - Full pages for the seven projects whose cards open GitHub
-- A CV page at `/cv/` and a Contact page
+- A Contact page
 - A first real save through the editor, to confirm that it works from sign-in to `main`

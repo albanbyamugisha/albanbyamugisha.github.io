@@ -103,6 +103,9 @@ const SETTINGS = "src/_data/settings.json";
 const settings = readJson(SETTINGS);
 for (const f of ["name", "title", "site_url", "share_image", "favicon", "apple_touch_icon", "avatar"]) if (!settings[f]) bad(SETTINGS, f, "this is required and is empty.");
 for (const f of ["share_image", "favicon", "apple_touch_icon", "avatar", "cv_file"]) needImage(SETTINGS, f, settings[f]);
+if (!settings.cv_file) bad(SETTINGS, "cv_file", "upload the CV as a PDF.");
+else if (!/^\/documents\/[\w\-. ]+\.pdf$/i.test(settings.cv_file)) bad(SETTINGS, "cv_file", "the CV must be a PDF in the documents folder.");
+else if (exists("src" + settings.cv_file) && !readText("src" + settings.cv_file).startsWith("%PDF-")) bad(SETTINGS, "cv_file", "this file is not a real PDF. Export the CV as a PDF and upload it again.");
 const TECH = "src/_data/technologies.json";
 const ids = new Set();
 for (const t of readJson(TECH).technologies) {
